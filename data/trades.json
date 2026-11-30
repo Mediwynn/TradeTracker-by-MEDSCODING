@@ -25616,38 +25616,6 @@
     "sourceUrl": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20033616.pdf"
   },
   {
-    "official": "Tim Moore",
-    "party": "Unknown",
-    "state": "NC",
-    "employment": "current",
-    "ticker": "CBRL",
-    "asset": "Cracker Barrel Old Country Store, Inc. - Common Stock",
-    "type": "Sale",
-    "range": "$15,001 - $50,000",
-    "amount": 32500,
-    "transactionDate": "2025-11-28",
-    "disclosureDate": "12/01/2025",
-    "status": "Verified",
-    "initials": "TM",
-    "sourceUrl": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20033564.pdf"
-  },
-  {
-    "official": "Tim Moore",
-    "party": "Unknown",
-    "state": "NC",
-    "employment": "current",
-    "ticker": "HOG",
-    "asset": "Harley-Davidson, Inc. Common Stock",
-    "type": "Sale",
-    "range": "$15,001 - $50,000",
-    "amount": 32500,
-    "transactionDate": "2025-11-28",
-    "disclosureDate": "12/01/2025",
-    "status": "Verified",
-    "initials": "TM",
-    "sourceUrl": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20033564.pdf"
-  },
-  {
     "official": "Ed Case",
     "party": "Unknown",
     "state": "HI",
