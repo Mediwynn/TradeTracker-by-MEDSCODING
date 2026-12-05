@@ -1,5 +1,21 @@
 [
   {
+    "official": "Debbie Dingell",
+    "party": "Unknown",
+    "state": "MI",
+    "employment": "current",
+    "ticker": "KO",
+    "asset": "Coca-Cola Company",
+    "type": "Sale",
+    "range": "$15,001 - $50,000",
+    "amount": 32500,
+    "transactionDate": "2026-11-23",
+    "disclosureDate": "11/30/2026",
+    "status": "Verified",
+    "initials": "DD",
+    "sourceUrl": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035601.pdf"
+  },
+  {
     "official": "David J. Taylor",
     "party": "Unknown",
     "state": "OH",
@@ -25630,38 +25646,6 @@
     "status": "Verified",
     "initials": "AM",
     "sourceUrl": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20033737.pdf"
-  },
-  {
-    "official": "Byron Donalds",
-    "party": "Unknown",
-    "state": "FL",
-    "employment": "current",
-    "ticker": "ABT",
-    "asset": "Abbott Laboratories Common Stock",
-    "type": "Sale",
-    "range": "$1,001 - $15,000",
-    "amount": 8000,
-    "transactionDate": "2025-12-04",
-    "disclosureDate": "01/01/2026",
-    "status": "Verified",
-    "initials": "BD",
-    "sourceUrl": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20033747.pdf"
-  },
-  {
-    "official": "Byron Donalds",
-    "party": "Unknown",
-    "state": "FL",
-    "employment": "current",
-    "ticker": "FIX",
-    "asset": "Comfort Systems USA, Inc. Common Stock",
-    "type": "Purchase",
-    "range": "$1,001 - $15,000",
-    "amount": 8000,
-    "transactionDate": "2025-12-04",
-    "disclosureDate": "01/01/2026",
-    "status": "Verified",
-    "initials": "BD",
-    "sourceUrl": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20033747.pdf"
   },
   {
     "official": "Julia Letlow",
