@@ -24,6 +24,46 @@ npm start
 
 This opens `index.html` in your default browser. No build step or install required.
 
+## Windows desktop app
+
+The desktop app runs in its own window and installs a one-click desktop shortcut; it does not open a browser. Its local data snapshots are bundled, while live feeds and account sign-in still require an internet connection.
+
+To run it from the project folder, install dependencies once and start the desktop app:
+
+```
+npm install
+npm run desktop
+```
+
+To build a Windows installer for sharing, run:
+
+```
+npm run build:desktop
+```
+
+The installer is written to `dist/desktop/` and creates Start menu and desktop shortcuts. Uninstalling removes the installed app and its per-user app data; it does not remove the downloaded installer or this project folder. The installer is not signed or store-submitted; Windows may show a security prompt until the app has a code-signing certificate and reputation.
+
+## Mobile app builds
+
+The mobile app uses Capacitor to package the local app files inside an Android or iOS application. The installed app opens directly from its home-screen icon; network access is still used for live feeds, and the bundled snapshots provide fallback data.
+
+Install dependencies. Add the Android project only if the `android` directory does not already exist:
+
+```
+npm install
+npx cap add android
+npm run cap:sync
+npm run cap:android
+```
+
+The Android project and branded launcher icon are included in this repository. If you later change `assets/icon.svg`, regenerate the Android icon with `npx @capacitor/assets generate --android`.
+
+Build an APK or Play Store app bundle from Android Studio using **Build → Generate Signed Bundle / APK**. A signed release requires your own Android signing key and Play Console developer account. Keep the signing key private and backed up.
+
+To create or update the iOS project, run `npx cap add ios` only if the `ios` directory does not exist, then run `npm run cap:sync:all` on macOS and open it with `npm run cap:ios` in Xcode. If you change `assets/icon.svg`, regenerate the iOS icon with `npx @capacitor/assets generate --ios`. iOS sync requires macOS because Capacitor uses native package symlinks. Building and publishing for the App Store also requires Xcode, Apple signing credentials, and an App Store Connect developer account. Store submission and approval are separate steps; this repository does not contain signing credentials.
+
+After changing app files, run `npm run cap:sync` before rebuilding the native app. The generated `www` directory is build output and should not be edited directly.
+
 ## Optional accounts (Supabase Auth)
 
 The dashboard remains public. Signed-out visitors can browse disclosures and news with a minimum 150-day publication delay. To enable account creation and sign-in for current available data:
@@ -36,14 +76,14 @@ The dashboard remains public. Signed-out visitors can browse disclosures and new
 
 Until configured, the Account button explains that sign-in is unavailable and the public dashboard continues to work with the 150-day delay. Authenticated users are stored by Supabase Auth in their browser session; this app does not currently store personal account data. Do not add private user data without first defining and enforcing database row-level security policies.
 
-On `localhost` only, when Supabase is not configured, the account dialog offers a UI-testing demo login:
+In a local development browser only (not in the packaged desktop app), when Supabase is not configured, the account dialog offers a UI-testing demo login:
 
 - Email: `demo@tradetracker.local`
 - Password: `TradeTrackerDemo2026!`
 
 This hard-coded demo does not create or verify an account, does not contact an auth service, and does not unlock current data. It is disabled on non-local hosts and is not available if Supabase credentials are configured.
 
-For local manual testing only, you can also sign in with username `admin1234` and password `admin1234`. This temporary mock is restricted to localhost and the current browser tab; it is not a real account, does not grant administrator privileges, and must not be used on a deployed site.
+For local browser testing only, you can also sign in with username `admin1234` and password `admin1234`. This temporary mock is restricted to localhost and the current browser tab; it is not a real account, does not grant administrator privileges, and is not available in the packaged desktop app or on deployed sites.
 
 ### Administrator account
 

@@ -1,8 +1,13 @@
 let clientPromise;
 const LOCAL_ADMIN_TEST_SESSION = "trade-tracker-local-admin-test";
 
+function isLocalDevelopmentHost() {
+  return !window.TRADE_TRACKER_DESKTOP &&
+    ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
+}
+
 export function hasLocalAdminTestSession() {
-  if (!["localhost", "127.0.0.1", "::1"].includes(window.location.hostname)) return false;
+  if (!isLocalDevelopmentHost()) return false;
   try {
     return sessionStorage.getItem(LOCAL_ADMIN_TEST_SESSION) === "true";
   } catch (error) {
@@ -12,7 +17,7 @@ export function hasLocalAdminTestSession() {
 }
 
 export function startLocalAdminTestSession() {
-  if (!["localhost", "127.0.0.1", "::1"].includes(window.location.hostname)) {
+  if (!isLocalDevelopmentHost()) {
     throw new Error("The local test login is only available on localhost.");
   }
   try {

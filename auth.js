@@ -108,7 +108,8 @@ let demoSession = false;
 let demoEnabled = false;
 
 function isLocalDevelopmentHost() {
-  return ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
+  return !window.TRADE_TRACKER_DESKTOP &&
+    ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
 }
 
 function showMessage(text, kind = "") {

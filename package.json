@@ -1,9 +1,59 @@
 {
   "name": "trade-tracker",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "TradeTracker by MEDSCODING — live government trade disclosures",
+  "main": "desktop/main.cjs",
   "scripts": {
     "start": "start index.html",
-    "update-data": "node scripts/update-data.mjs"
+    "desktop": "electron .",
+    "build:desktop": "electron-builder --win nsis",
+    "update-data": "node scripts/update-data.mjs",
+    "build:mobile": "node scripts/build-mobile.mjs",
+    "cap:sync": "npm run build:mobile && cap sync android",
+    "cap:sync:all": "npm run build:mobile && cap sync",
+    "cap:android": "cap open android",
+    "cap:ios": "cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/cli": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/ios": "^9.1.1"
+  },
+  "overrides": {
+    "tar": "^8.1.7"
+  },
+  "build": {
+    "appId": "com.meds-coding.trade-tracker",
+    "productName": "TradeTracker",
+    "directories": {
+      "output": "dist/desktop"
+    },
+    "files": [
+      "desktop/*.cjs",
+      "*.html",
+      "*.js",
+      "*.css",
+      "*.webmanifest",
+      "app-icon.svg",
+      "assets/trade-tracker.ico",
+      "data/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/trade-tracker.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
   }
 }

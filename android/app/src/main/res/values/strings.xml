@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">TradeTracker</string>
+    <string name="title_activity_main">TradeTracker</string>
+    <string name="package_name">com.medscoding.tradetracker</string>
+    <string name="custom_url_scheme">com.medscoding.tradetracker</string>
+</resources>
