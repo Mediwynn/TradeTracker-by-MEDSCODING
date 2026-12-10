@@ -1,3 +1,4 @@
+/* Global color and shadow variables let the whole site share one visual palette. */
 :root {
   --ink: #152238;
   --muted: #66758b;
@@ -11,12 +12,14 @@
   --amber: #b86a00;
   --shadow: 0 14px 45px rgba(29, 64, 108, .08);
 }
+/* Apply predictable sizing and shared browser behavior before styling components. */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: Manrope, Arial, sans-serif; }
 button, input, select { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-decoration: none; }
+/* The sticky header, brand, navigation, and account controls form the top bar. */
 .app-shell { min-height: 100vh; }
 .topbar { align-items: center; background: rgba(255,255,255,.88); border-bottom: 1px solid var(--line); display: flex; height: 76px; padding: 0 clamp(24px, 5vw, 80px); position: sticky; top: 0; z-index: 3; }
 .brand { align-items: center; display: flex; gap: 10px; }
@@ -33,12 +36,14 @@ a { color: inherit; text-decoration: none; }
 .icon-button, .more-button, .filter-button { background: none; border: 0; color: var(--muted); cursor: pointer; }
 .icon-button { font-size: 16px; }
 .avatar { align-items: center; background: var(--mint); border-radius: 50%; color: var(--dark-green); display: flex; font-size: 10px; font-weight: 800; height: 31px; justify-content: center; width: 31px; }
+/* The intro area and metric cards summarize the dashboard at a glance. */
 .page { margin: auto; max-width: 1360px; padding: 76px clamp(24px, 5vw, 80px) 54px; }
 .hero { align-items: end; display: flex; justify-content: space-between; margin-bottom: 42px; }
 .eyebrow { color: var(--green); font: 500 10px "DM Mono", monospace; letter-spacing: .13em; margin: 0 0 12px; }
 h1, h2, h3, p { margin-top: 0; }
 h1 { font-size: clamp(38px, 5vw, 60px); letter-spacing: -.065em; line-height: .98; margin-bottom: 17px; }
 .hero-copy { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0; max-width: 460px; }
+/* Buttons share colors and sizes; hover rules show which control is interactive. */
 .hero-actions { align-items: center; display: flex; gap: 9px; }
 .secondary-button { background: transparent; border: 1px solid var(--dark-green); border-radius: 5px; color: var(--dark-green); cursor: pointer; font-size: 11px; font-weight: 700; padding: 13px 16px; }
 .secondary-button:hover { background: var(--mint); }
@@ -54,6 +59,7 @@ h1 { font-size: clamp(38px, 5vw, 60px); letter-spacing: -.065em; line-height: .9
 .trend.up, .positive { color: var(--green); }
 .sector-value { font-size: 20px !important; }
 .accent-card { background: #e8f1fc; border-color: #d2e2f5; }
+/* The main grid holds the trade table beside compact news and watchlist panels. */
 .content-grid { align-items: start; display: grid; gap: 19px; grid-template-columns: minmax(0, 1fr) 306px; }
 .panel { background: var(--white); border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--shadow); }
 .trade-panel { min-width: 0; }
@@ -61,6 +67,7 @@ h1 { font-size: clamp(38px, 5vw, 60px); letter-spacing: -.065em; line-height: .9
 .panel-heading.compact { padding: 21px 21px 16px; }
 .panel-heading h2 { font-size: 20px; letter-spacing: -.04em; margin: 0; }
 .record-count { color: var(--muted); font: 10px "DM Mono", monospace; }
+/* Search, dropdowns, sort buttons, table rows, and empty states belong to the trade list. */
 .toolbar { border-bottom: 1px solid var(--line); display: flex; gap: 8px; padding: 0 25px 19px; }
 .search-box { align-items: center; border: 1px solid var(--line); border-radius: 4px; display: flex; flex: 1; gap: 8px; padding: 9px 11px; }
 .search-box span { color: var(--muted); font-size: 18px; line-height: 10px; }
@@ -104,6 +111,7 @@ td { border-top: 1px solid #edf1ef; font-size: 11px; padding: 14px 12px; white-s
 .empty-state strong { display: block; font-size: 13px; margin: 10px 0 5px; }
 .empty-state p { color: var(--muted); font-size: 11px; }
 .hidden { display: none !important; }
+/* The signals section is a set of educational cards that can be shown or hidden. */
 .signals-section { margin-bottom: 30px; }
 .signals-heading { background: var(--white); border: 1px solid var(--line); border-bottom: 0; border-radius: 6px 6px 0 0; }
 .signals-intro { background: #edf4fc; border: 1px solid #dbe7f5; border-top: 0; color: var(--muted); font-size: 10px; line-height: 1.6; padding: 0 25px 18px; }
@@ -113,6 +121,7 @@ td { border-top: 1px solid #edf1ef; font-size: 11px; padding: 14px 12px; white-s
 .signal-label { border-radius: 3px; font: 500 9px "DM Mono", monospace; padding: 5px 7px; }.signal-label.positive { background: #d9f8e7; color: #08753e; }.signal-label.neutral { background: #fff0d2; color: var(--amber); }.signal-label.caution { background: #ffe0e3; color: #a7192b; }
 .signal-card h3 { font-size: 14px; margin: 15px 0 14px; }.signal-score { align-items: center; display: flex; gap: 7px; }.signal-score strong { color: var(--dark-green); font-size: 32px; letter-spacing: -.06em; }.signal-score span { color: var(--muted); font: 10px "DM Mono", monospace; }.signal-score small { font-size: 8px; }.signal-meter { background: var(--line); border-radius: 5px; height: 6px; margin: 10px 0 14px; overflow: hidden; }.signal-meter i { background: var(--green); border-radius: 5px; display: block; height: 100%; }.signal-summary { color: var(--muted); font-size: 10px; line-height: 1.5; min-height: 31px; }
 .signal-card details { border-top: 1px solid var(--line); font-size: 10px; margin-top: 15px; padding-top: 12px; }.signal-card summary { color: var(--dark-green); cursor: pointer; font-weight: 700; }.signal-card ul { color: var(--muted); line-height: 1.6; margin: 9px 0 0; padding-left: 16px; }
+/* News controls and result rows are shared by the preview and full news page. */
 .side-column { display: grid; gap: 19px; }
 .more-button { font-size: 10px; }
 .news-controls { align-items: center; border-bottom: 1px solid var(--line); display: flex; gap: 8px; padding: 0 25px 18px; }
@@ -131,6 +140,7 @@ td { border-top: 1px solid #edf1ef; font-size: 11px; padding: 14px 12px; white-s
 .news-result p { color: var(--muted); font-size: 11px; line-height: 1.6; margin: 0 0 8px; }
 .news-result small { color: var(--muted); font: 9px "DM Mono", monospace; }
 .news-empty { color: var(--muted); padding: 25px; }
+/* Pagination buttons display the current page and disable when no page is available. */
 .pagination-controls, .news-pagination { align-items: center; display: flex; gap: 10px; }
 .news-pagination { border-top: 1px solid var(--line); justify-content: center; padding: 16px 25px; }
 .page-button { background: var(--white); border: 1px solid var(--line); border-radius: 4px; color: var(--dark-green); cursor: pointer; font-weight: 700; height: 28px; min-width: 30px; }
@@ -140,6 +150,7 @@ td { border-top: 1px solid #edf1ef; font-size: 11px; padding: 14px 12px; white-s
 .dark-mode .page-button { background: #0b111b; color: #8ed0ff; }
 .dark-mode .page-indicator { color: #8ed0ff; }
 .dark-mode .news-heading-actions .icon-button { color: #8ed0ff; }
+/* The dashboard's compact news items and static watchlist use consistent spacing. */
 .news-item { border-top: 1px solid var(--line); padding: 16px 21px 14px; }
 .news-item { color: inherit; cursor: pointer; display: block; text-decoration: none; touch-action: manipulation; transition: background .15s ease; }
 .news-item:hover, .news-item:focus-visible { background: var(--soft-blue); outline: none; }
@@ -150,6 +161,7 @@ td { border-top: 1px solid #edf1ef; font-size: 11px; padding: 14px 12px; white-s
 .ticker-dot { align-items: center; border-radius: 4px; color: white; display: flex; font: 500 8px "DM Mono", monospace; height: 29px; justify-content: center; width: 38px; }
 .ticker-dot.blue { background: #537ba2; }.ticker-dot.orange { background: #b67945; }.ticker-dot.purple { background: #756e9a; }
 .watchlist-row strong { font-size: 10px; }.watchlist-row b { font: 500 10px "DM Mono", monospace; }.negative { color: var(--red); }
+/* The article detail page uses larger type and a narrower reading column. */
 .news-detail-page { margin: 0 auto; max-width: 760px; padding: 40px 20px; }
 .back-link { color: var(--dark-green); display: inline-block; font-size: 11px; font-weight: 700; margin-bottom: 18px; text-decoration: none; }
 .news-detail-card { padding: 30px; }
@@ -161,12 +173,14 @@ td { border-top: 1px solid #edf1ef; font-size: 11px; padding: 14px 12px; white-s
 .dark-mode .back-link, .dark-mode .news-detail-summary { color: #8ed0ff; }
 .dark-mode .news-item:hover, .dark-mode .news-item:focus-visible { background: #101d31; }
 
+/* Shared width rules prevent wide content from causing horizontal scrolling. */
 html, body { max-width: 100%; min-width: 0; }
 .app-shell, .page, .news-list-page, .news-detail-page { min-width: 0; width: 100%; }
 .portrait-summary { max-width: 100%; }
 .content-grid > *, .side-column, .signal-grid > *, .analytics-grid > * { min-width: 0; }
 img, svg, canvas { max-width: 100%; }
 
+/* At tablet widths, stack content and allow controls to wrap instead of squeezing. */
 @media (max-width: 900px) {
   .toolbar { flex-wrap: wrap; }
   .toolbar .search-box { flex: 1 1 240px; min-width: 0; }
@@ -177,6 +191,7 @@ img, svg, canvas { max-width: 100%; }
   .methodology a { margin-left: 0; white-space: normal; }
 }
 
+/* At phone widths, hide desktop navigation and reduce padding and chart columns. */
 @media (max-width: 620px) {
   .page { padding-left: clamp(12px, 4vw, 18px); padding-right: clamp(12px, 4vw, 18px); }
   .topbar { min-width: 0; padding-left: clamp(12px, 4vw, 18px); padding-right: clamp(12px, 4vw, 18px); }
@@ -203,9 +218,11 @@ img, svg, canvas { max-width: 100%; }
   .news-detail-page { padding: 22px 14px; }
   .news-detail-card { padding: 22px; }
 }
+/* Methodology panels explain data limits next to their source links. */
 .methodology { align-items: center; background: #edf4fc; border: 1px solid #dbe7f5; border-radius: 6px; display: flex; gap: 14px; margin-top: 20px; padding: 15px 19px; }
 .method-icon { align-items: center; border: 1px solid #8fcdb8; border-radius: 50%; color: var(--green); display: flex; font: 700 11px Georgia, serif; height: 20px; justify-content: center; width: 20px; }
 .methodology strong { display: block; font-size: 10px; margin-bottom: 4px; }.methodology p { color: var(--muted); font-size: 10px; margin: 0; }.methodology a { color: var(--green); font-size: 10px; font-weight: 700; margin-left: auto; white-space: nowrap; }
+/* Analytics cards arrange the time-series, buy/sell split, and sector summary. */
 .analytics-section { margin-top: 30px; }
 .analytics-heading { background: var(--white); border: 1px solid var(--line); border-bottom: 0; border-radius: 6px 6px 0 0; }
 .analytics-grid { display: grid; gap: 13px; grid-template-columns: 1.35fr 1fr 1fr; }
@@ -213,6 +230,7 @@ img, svg, canvas { max-width: 100%; }
 .chart-title { align-items: start; display: flex; flex-wrap: wrap; font-size: 11px; font-weight: 700; justify-content: space-between; }
 .chart-title strong { color: var(--dark-green); font: 700 20px Manrope, sans-serif; letter-spacing: -.04em; }
 .chart-title strong small, .chart-title > small { color: var(--muted); display: block; font: 9px "DM Mono", monospace; margin-left: auto; width: 100%; }
+/* These rules draw chart bars, donut charts, legends, and their hover explanations. */
 .bar-chart { align-items: end; border-bottom: 1px solid var(--line); display: flex; gap: 10px; height: 135px; margin-top: 21px; padding: 0 5px; }
 .bar-chart span { background: #c7b4f2; border-radius: 3px 3px 0 0; flex: 1; min-height: 10px; }
 .bar-chart span:hover, .bar-chart .current-bar { background: #7c3aed; }
@@ -233,15 +251,18 @@ img, svg, canvas { max-width: 100%; }
 .legend { display: grid; gap: 12px; }.legend span { color: var(--muted); font-size: 9px; }.legend b { color: var(--ink); margin-left: 8px; }.legend i { border-radius: 50%; display: inline-block; height: 7px; margin-right: 7px; width: 7px; }.purchase-dot { background: var(--green); }.sale-dot { background: var(--red); }
 .sector-card { padding-right: 25px; }.sector-row { align-items: center; display: grid; font-size: 9px; gap: 8px; grid-template-columns: 70px 1fr 25px; margin-top: 21px; }.sector-row div { background: var(--line); border-radius: 4px; height: 6px; overflow: hidden; }.sector-row i { background: #7c3aed; border-radius: 4px; display: block; height: 100%; }.sector-row b { color: var(--muted); font: 9px "DM Mono", monospace; text-align: right; }
 .analytics-note { color: var(--muted); font-size: 10px; margin: 10px 0 0; }
+/* The compact summary stays visible on phones unless detail mode is selected. */
 .portrait-summary { align-items: center; background: var(--white); border: 1px solid var(--line); border-radius: 6px; display: flex; gap: 28px; margin-bottom: 13px; padding: 14px 18px; width: max-content; }
 .analytics-detail-mode .portrait-summary { display: none; }
 .mini-summary-chart { width: 180px; }.mini-summary-head { align-items: baseline; color: var(--muted); display: flex; font: 9px "DM Mono", monospace; justify-content: space-between; }.mini-summary-head strong { color: var(--ink); font: 700 15px Manrope, sans-serif; }
 .mini-bars { align-items: end; border-bottom: 1px solid var(--line); display: flex; gap: 5px; height: 55px; margin-top: 7px; padding: 0 2px; }.mini-bars i { background: #c7b4f2; border-radius: 2px 2px 0 0; flex: 1; min-height: 5px; }.mini-bars i:last-child { background: #7c3aed; }.mini-axis { color: var(--muted); display: flex; font: 8px "DM Mono", monospace; justify-content: space-between; padding-top: 5px; }
 .mini-summary-pie { align-items: center; display: flex; gap: 10px; }.mini-pie { align-items: center; background: conic-gradient(var(--green) 0 61%, var(--red) 61% 100%); border-radius: 50%; color: #fff; display: flex; font: 700 10px "DM Mono", monospace; height: 58px; justify-content: center; position: relative; width: 58px; }.mini-pie::after { background: var(--white); border-radius: 50%; content: ""; height: 35px; position: absolute; width: 35px; }.mini-pie b { position: relative; z-index: 1; }.mini-pie-key { display: grid; gap: 7px; }.mini-pie-key span { color: var(--muted); font: 9px "DM Mono", monospace; }.mini-pie-key i { border-radius: 50%; display: inline-block; height: 6px; margin-right: 5px; width: 6px; }
+/* The footer and toast provide low-priority information and temporary feedback. */
 footer { border-top: 1px solid var(--line); color: var(--muted); display: flex; font: 9px "DM Mono", monospace; justify-content: space-between; letter-spacing: .04em; padding: 24px clamp(24px, 5vw, 80px); }
 footer span:first-child { color: var(--dark-green); font-weight: 500; }
 .toast { background: var(--dark-green); border-radius: 4px; bottom: 24px; color: white; font-size: 11px; opacity: 0; padding: 12px 16px; pointer-events: none; position: fixed; right: 24px; transform: translateY(10px); transition: .2s; z-index: 5; }
 .toast.show { opacity: 1; transform: translateY(0); }
+/* Dark mode changes the shared palette and then adjusts components that need contrast fixes. */
 .dark-mode { --ink: #ffffff; --muted: #e0e9f5; --line: #30476a; --paper: #000; --white: #0b0e13; --mint: #123d70; --green: #39ff83; --red: #ff5268; --amber: #ffd166; --dark-green: #062f67; --shadow: 0 14px 45px rgba(0,0,0,.5); }
 .dark-mode .topbar { background: rgba(0,0,0,.94); }.dark-mode .brand-mark { background: #39a9ff; color: #03111f; }.dark-mode .accent-card { background: #082d59; border-color: #1457a0; }.dark-mode .select-wrap select { background-color: var(--white); color: var(--muted); }.dark-mode .search-box input { background: transparent; }.dark-mode .status.verified { background: #073d28; color: #54ff99; }.dark-mode .status.review { background: #523b08; color: #ffd166; }.dark-mode .donut::before, .dark-mode .mini-pie::after { background: var(--white); }.dark-mode .analytics-heading { border-color: var(--line); }.dark-mode .primary-button { color: #02101e; }.dark-mode .bar-chart span { background: #1457a0; }.dark-mode .bar-chart span:hover, .dark-mode .bar-chart .current-bar { background: #39a9ff; }.dark-mode .mini-bars i { background: #1457a0; }.dark-mode .mini-bars i:last-child { background: #39a9ff; }
 .dark-mode .signals-intro { background: #041d3d; border-color: var(--line); }.dark-mode .signal-label.positive { background: #073d28; color: #39ff83; }.dark-mode .signal-label.neutral { background: #523b08; color: #ffd166; }.dark-mode .signal-label.caution { background: #5b1721; color: #ff7d8b; }
@@ -257,6 +278,7 @@ footer span:first-child { color: var(--dark-green); font-weight: 500; }
 @media (max-width: 900px) { .main-nav { gap: 15px; margin-left: 30px; }.live-status { display: none; }.metric-grid { grid-template-columns: repeat(2, 1fr); }.content-grid { grid-template-columns: 1fr; }.side-column { grid-template-columns: repeat(2, 1fr); }.analytics-grid { grid-template-columns: 1fr 1fr; }.sector-card { grid-column: span 2; }.signal-grid { grid-template-columns: 1fr; } }
 @media (max-width: 620px) { .topbar { height: 62px; padding: 0 18px; }.main-nav { display: none; }.page { padding: 43px 18px 35px; }.hero { align-items: start; flex-direction: column; gap: 22px; }.hero h1 { font-size: 42px; }.metric-grid { gap: 8px; }.metric-card { min-height: 125px; padding: 16px 14px; }.metric-card strong { font-size: 20px; }.toolbar { flex-wrap: wrap; padding: 0 14px 14px; }.search-box { flex-basis: 100%; }.panel-heading { padding-left: 15px; padding-right: 15px; }.table-footer { padding-left: 15px; padding-right: 15px; }.side-column { grid-template-columns: 1fr; }.analytics-grid { grid-template-columns: 1fr; }.sector-card { grid-column: auto; }.donut-wrap { gap: 14px; }.hero-actions { width: 100%; }.hero-actions button { flex: 1; }.signals-intro { padding-left: 15px; padding-right: 15px; }.portrait-summary { width: 100%; justify-content: space-between; }.methodology { align-items: start; flex-wrap: wrap; }.methodology a { margin-left: 34px; } footer { align-items: start; flex-direction: column; gap: 8px; padding: 22px 18px; } }
 
+/* Risk cards translate trade counts and data-quality checks into readable labels. */
 .risk-watch-section, .sources-section { margin-top: 30px; }
 .risk-watch-section { background: var(--white); border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--shadow); padding-bottom: 22px; }
 .risk-watch-heading { padding-bottom: 10px; }
@@ -285,6 +307,7 @@ footer span:first-child { color: var(--dark-green); font-weight: 500; }
 .deal-item h3 { font-size: 11px; line-height: 1.5; margin: 11px 0 6px; }
 .deal-item p, .deal-empty { color: var(--muted); font-size: 10px; line-height: 1.5; margin: 0; }
 .deal-empty { padding: 12px 25px; }
+/* Source cards show primary links, and guest banners explain access restrictions. */
 .source-groups { display: grid; gap: 13px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .source-group { background: var(--white); border: 1px solid var(--line); border-radius: 6px; padding: 19px; }
 .source-group h3 { font-size: 13px; margin: 0 0 10px; }
@@ -304,6 +327,7 @@ footer span:first-child { color: var(--dark-green); font-weight: 500; }
 .dark-mode .guest-mode-banner { background: #332608; border-color: #62490b; color: #ffe1a1; }
 .dark-mode .guest-mode-banner.access-current-banner { background: #102d20; border-color: #286543; color: #a6e6bb; }
 .dark-mode .guest-exit-button:hover { color: #fff; }
+/* Account styles keep the sign-in dialog readable and keyboard-friendly. */
 .account-button { border: 0; cursor: pointer; font: 700 9px Manrope, Arial, sans-serif; padding: 0 7px; width: auto; min-width: 34px; }
 .account-button:hover, .account-button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 .account-dialog { background: transparent; border: 0; color: var(--ink); max-height: calc(100vh - 32px); max-width: calc(100% - 28px); overflow-x: hidden; overflow-y: auto; padding: 0; width: 430px; }
@@ -329,6 +353,7 @@ footer span:first-child { color: var(--dark-green); font-weight: 500; }
 .account-message[data-kind="error"] { color: var(--red); }
 .account-message[data-kind="success"] { color: var(--green); }
 .account-footnote { border-top: 1px solid var(--line); color: var(--muted); font-size: 9px; line-height: 1.6; margin: 20px 0 0; padding-top: 13px; }
+/* Dark-theme overrides preserve readable text and borders on the dark background. */
 .dark-mode .risk-label.low { background: #073d28; color: #54ff99; }
 .dark-mode .risk-label.moderate, .dark-mode .deal-status { background: #523b08; color: #ffd166; }
 .dark-mode .risk-label.high { background: #5b1721; color: #ff7d8b; }
@@ -336,6 +361,7 @@ footer span:first-child { color: var(--dark-green); font-weight: 500; }
 .dark-mode .account-text-button { color: #8ed0ff; }
 .dark-mode .account-field input { background: #0b0e13; border-color: #42618d; color: #e0e9f5; }
 .dark-mode .account-close:hover { background: #101d31; color: #fff; }
+/* On narrow screens, stack risk cards and dialog content into one column. */
 @media (max-width: 900px) {
   .risk-metrics { grid-template-columns: 1fr; }
 }

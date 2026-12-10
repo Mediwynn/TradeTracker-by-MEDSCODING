@@ -2,6 +2,8 @@
 
 TradeTracker is a browser-based app for exploring publicly disclosed government official stock trades and related market context. Signed-out views show a minimum 150-day delay; signed-in Supabase users see current available data.
 
+For a beginner-friendly map of the code, configuration files, and data fields, see [CODE-GUIDE.md](./CODE-GUIDE.md).
+
 ## Features
 
 - Live trade data fetched from the House Stock Watcher public disclosure dataset

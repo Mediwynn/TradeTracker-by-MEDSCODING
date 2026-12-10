@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Rounded navy square is the background of the app icon. -->
   <rect width="128" height="128" rx="28" fill="#17345e"/>
+  <!-- Three purple bars form a simple chart/market symbol. -->
   <path d="M29 83V45h13v38H29Zm23 0V29h13v54H52Zm23 0V56h13v27H75Z" fill="#b57cff"/>
+  <!-- Green baseline finishes the chart and matches the app accent color. -->
   <path d="M28 94h72" stroke="#39ff83" stroke-width="7" stroke-linecap="round"/>
 </svg>

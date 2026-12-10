@@ -1,11 +1,13 @@
-// Top-level build file where you can add configuration options common to all sub-projects/modules.
+// Top-level Gradle file: shared build tools and repositories for every Android module.
 
 buildscript {
 
+    // Tell Gradle where it can download Android plugins and libraries.
     repositories {
         google()
         mavenCentral()
     }
+    // Select the Android and optional Google Services Gradle plugins.
     dependencies {
         classpath 'com.android.tools.build:gradle:9.4.1'
         classpath 'com.google.gms:google-services:4.5.0'
@@ -15,8 +17,10 @@ buildscript {
     }
 }
 
+// Load app and library version numbers shared across the project.
 apply from: "variables.gradle"
 
+// Make the same repositories available to every project module.
 allprojects {
     repositories {
         google()
@@ -24,6 +28,7 @@ allprojects {
     }
 }
 
+// Provide the standard clean task for deleting generated Gradle build output.
 task clean(type: Delete) {
     delete rootProject.buildDir
 }

@@ -1,5 +1,7 @@
+# Name shown in GitHub's Actions tab.
 name: Update TradeTracker data
 
+# Run after source changes, once daily, or by selecting "Run workflow" in GitHub.
 on:
   push:
     branches: ["main"]
@@ -7,19 +9,26 @@ on:
     - cron: "17 5 * * *"
   workflow_dispatch:
 
+# This bot needs repository write access to publish refreshed JSON snapshots.
 permissions:
   contents: write
 
+# A job is a list of steps executed on a fresh hosted Linux machine.
 jobs:
   update:
+    # GitHub provides a temporary Ubuntu runner for this job.
     runs-on: ubuntu-latest
     steps:
+      # Check out the current repository revision.
       - uses: actions/checkout@v4
+      # Install the Node version required by the snapshot updater.
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # The root updater downloads feeds and rewrites the JSON snapshots in data/.
       - name: Generate 365-day feeds
         run: node update-data.mjs
+      # Commit only changed snapshots and push them back to the main branch.
       - name: Commit refreshed feeds
         run: |
           git config user.name "TradeTracker data bot"

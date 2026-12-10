@@ -1,3 +1,4 @@
+// Example stories keep the list layout usable when live and cached feeds are unavailable.
 const sampleNews = [
 
   { id: "defense", source: "REUTERS", date: "2026-09-14", category: "Policy & markets", relevance: 100, title: "Defense names rally as committee advances new spending bill", summary: "Policy changes could increase procurement activity across defense companies." },
@@ -18,6 +19,7 @@ const sampleNews = [
 
 ];
 
+// Hold the currently available story list and cache the page controls.
 let news = [];
 
 
@@ -44,6 +46,7 @@ let newsPage = 1;
 
 
 
+// Display a consistent short date, avoiding midnight time-zone shifts.
 function formatDate(value) {
 
   return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(new Date(`${value}T12:00:00`));
@@ -52,6 +55,7 @@ function formatDate(value) {
 
 
 
+// Load the news pipeline, choose its fallback, and label where the stories came from.
 async function loadNews() {
 
   const { fetchNews } = window.TradeTrackerData;
@@ -61,18 +65,14 @@ async function loadNews() {
 
 
   if (liveNews !== null) {
-
+    // Use the normalized results returned by the shared data pipeline.
     news = liveNews;
-
   } else {
-
+    // Filter example stories with the same publication delay as real stories.
     news = window.TradeTrackerData.filterNewsByAccess(sampleNews, access);
-
   }
 
-
-
-  // Update the date range label to also show fetch status
+  // Show whether these items came from guest cache, delayed cache, or live feeds.
 
   const rangeEl = document.querySelector("#news-range");
 
@@ -101,10 +101,13 @@ async function loadNews() {
 
 
 
+// Filter, sort, paginate, and draw the visible stories.
 function renderNews() {
 
+  // Normalize search text so upper/lowercase differences do not matter.
   const query = search.value.trim().toLowerCase();
 
+  // Keep category/search matches, then sort them according to the selected option.
   const filtered = news.filter((item) => {
 
     const matchesCategory = category.value === "all" || item.category === category.value;
@@ -127,12 +130,14 @@ function renderNews() {
 
 
 
+  // Calculate the page count and select only the stories for the current page.
   const totalPages = Math.max(1, Math.ceil(filtered.length / newsPageSize));
 
   newsPage = Math.min(newsPage, totalPages);
 
   const pageItems = filtered.slice((newsPage - 1) * newsPageSize, newsPage * newsPageSize);
 
+  // Build one clickable story summary for each item on this page.
   resultContainer.innerHTML = pageItems.map((item) => `
 
     <a class="news-result" href="news.html?id=${item.id}">
@@ -149,6 +154,7 @@ function renderNews() {
 
   `).join("");
 
+  // Show matching counts and update the available date range and page controls.
   empty.classList.toggle("hidden", filtered.length > 0);
 
   count.textContent = `${filtered.length} stor${filtered.length === 1 ? "y" : "ies"}`;
@@ -183,6 +189,7 @@ function renderNews() {
 
 
 
+// Restart at page one whenever the user changes a search, sort, or category field.
 [search, sort, category].forEach((control) => control.addEventListener("input", () => {
 
   newsPage = 1;
@@ -191,6 +198,7 @@ function renderNews() {
 
 }));
 
+// Move between pages, then redraw the same filtered story list.
 document.querySelector("#news-prev").addEventListener("click", () => {
 
   newsPage -= 1;
@@ -208,7 +216,7 @@ document.querySelector("#news-next").addEventListener("click", () => {
 });
 
 const themeToggle = document.querySelector("#news-theme-toggle");
-
+// Apply the theme to the whole page and remember the choice in browser storage.
 function setTheme(isDark) {
 
   document.body.classList.toggle("dark-mode", isDark);
@@ -225,6 +233,7 @@ function setTheme(isDark) {
 
 }
 
+// The list page and dashboard share the same saved light/dark theme.
 themeToggle.addEventListener("click", () => setTheme(!document.body.classList.contains("dark-mode")));
 
 setTheme(localStorage.getItem("public-ledger-theme") === "dark");

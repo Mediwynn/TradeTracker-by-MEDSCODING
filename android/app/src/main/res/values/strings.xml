@@ -1,5 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
+<!-- Text labels that Android uses outside the web page itself. -->
 <resources>
+    <!-- Name displayed below the app icon and in Android's app settings. -->
     <string name="app_name">TradeTracker</string>
     <string name="title_activity_main">TradeTracker</string>
     <string name="package_name">com.medscoding.tradetracker</string>

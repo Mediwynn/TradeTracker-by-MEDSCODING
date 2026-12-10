@@ -1,5 +1,7 @@
+// Apply Android's standard application plugin so Gradle can produce an APK.
 apply plugin: 'com.android.application'
 
+// Read library versions from one shared file instead of repeating numbers here.
 def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
 def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
 def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
@@ -8,14 +10,17 @@ def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
 android {
+    // Give this Android app a unique package namespace and select its SDK versions.
     namespace = "com.medscoding.tradetracker"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
+        // These values identify the installed app and its minimum Android version.
         applicationId "com.medscoding.tradetracker"
         minSdkVersion rootProject.ext.minSdkVersion
         versionCode 1
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        // Tell Android how to ignore development files while packaging the web app.
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
              // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
@@ -24,6 +29,7 @@ android {
     }
     buildTypes {
         release {
+            // Shrink release builds and keep required Java classes via ProGuard rules.
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
@@ -31,23 +37,28 @@ android {
 }
 
 dependencies {
+    // Include local Java libraries and the UI support libraries used by Capacitor.
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
     implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    // Connect the native app to Capacitor's Android bridge and its test libraries.
     implementation project(':capacitor-android')
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
 }
 
+// Add Capacitor-specific Android configuration generated from capacitor.config.json.
 apply from: 'capacitor.build.gradle'
 
+// Apply Google services only when a local google-services.json file is supplied.
 try {
     def servicesJSON = file('google-services.json')
     if (servicesJSON.text) {
         apply plugin: 'com.google.gms.google-services'
     }
 } catch(Exception e) {
+    // Push notifications need this optional file; the app can still build without it.
     logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
 }

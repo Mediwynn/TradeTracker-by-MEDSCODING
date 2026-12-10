@@ -1,3 +1,4 @@
+// Import shared helpers for real Supabase authentication and the local test-only session.
 import {
   endLocalAdminTestSession,
   getAuthClient,
@@ -5,6 +6,7 @@ import {
   startLocalAdminTestSession,
 } from "./auth-state.js";
 
+// Find the dialog's controls once so account actions can update them by name.
 const dialog = document.querySelector("#account-dialog");
 const form = document.querySelector("#account-form");
 const title = document.querySelector("#account-title");
@@ -24,6 +26,7 @@ const guestActions = document.querySelector("#account-guest-actions");
 const continueGuestButton = document.querySelector("#account-continue-guest");
 const exitGuestButton = document.querySelector("#account-exit-guest");
 const accountButton = document.querySelector("#account-button");
+// These credentials are for local interface testing only; they do not create real accounts.
 const demoCredentials = {
   email: "demo@tradetracker.local",
   password: "TradeTrackerDemo2026!",
@@ -33,6 +36,7 @@ const localAdminTestCredentials = {
   password: "admin1234",
 };
 
+// Each mode describes which fields, buttons, and explanations the dialog should display.
 const modes = {
   signIn: {
     title: "Sign in",
@@ -99,6 +103,7 @@ const modes = {
   },
 };
 
+// Keep the current dialog mode, account state, and pending email action in memory.
 let currentMode = "signIn";
 let verificationEmail = "";
 let pendingAction = "signup";
@@ -107,23 +112,29 @@ let currentUser = null;
 let demoSession = false;
 let demoEnabled = false;
 
+// A local browser may use a mock login; the packaged desktop app is deliberately excluded.
 function isLocalDevelopmentHost() {
   return !window.TRADE_TRACKER_DESKTOP &&
     ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
 }
 
+// Put a readable status or error message inside the account dialog.
 function showMessage(text, kind = "") {
   message.textContent = text;
   message.dataset.kind = kind;
 }
 
+// Switch the dialog between sign-in, sign-up, reset, guest, and account screens.
 function setMode(modeName, { keepMessage = false } = {}) {
+  // Stop immediately if a caller asks for a screen that has not been defined.
   const mode = modes[modeName];
   if (!mode) throw new Error(`Unknown account view: ${modeName}`);
+  // Clear old passwords when changing screens so one form cannot leak into another.
   if (currentMode !== modeName) {
     passwordInput.value = "";
     confirmInput.value = "";
   }
+  // Match each input's required/hidden state to the selected screen.
   currentMode = modeName;
   title.textContent = mode.title;
   description.textContent = mode.description;
@@ -142,6 +153,7 @@ function setMode(modeName, { keepMessage = false } = {}) {
   regularActions.classList.toggle("hidden", mode.actions !== "regular");
   pendingActions.classList.toggle("hidden", mode.actions !== "pending");
   sessionActions.classList.toggle("hidden", mode.actions !== "session");
+  // Guest controls should not appear during password changes or email verification.
   const guestMode = window.TradeTrackerGuest.isGuestMode();
   guestActions.classList.toggle(
     "hidden",
@@ -152,6 +164,7 @@ function setMode(modeName, { keepMessage = false } = {}) {
   continueGuestButton.classList.toggle("hidden", guestMode);
   exitGuestButton.classList.toggle("hidden", !guestMode);
   if (!keepMessage) showMessage("");
+  // Explain who is signed in, including whether the account is verified or an admin.
   if (modeName === "account" && currentUser) {
     const verified = Boolean(currentUser.email_confirmed_at || currentUser.confirmed_at);
     const admin = currentUser.app_metadata?.role === "admin";
@@ -159,6 +172,7 @@ function setMode(modeName, { keepMessage = false } = {}) {
       ? `${currentUser.email} · local test session only; no real authentication or administrator privileges`
       : `${currentUser.email} · ${verified ? "Email verified" : "Email not yet verified"}${admin ? " · administrator role" : ""}`;
   }
+  // Tell users which email operation is pending and let them request another message.
   if (modeName === "verificationPending" && verificationEmail) {
     if (pendingAction === "recovery") {
       description.textContent = `If an account exists for ${verificationEmail}, a password reset link has been sent. Check your inbox and spam folder.`;
@@ -168,19 +182,23 @@ function setMode(modeName, { keepMessage = false } = {}) {
       document.querySelector("#account-resend").textContent = "Resend verification email";
     }
   }
+  // Move keyboard focus to the first field the user should complete.
   if (mode.email) emailInput.focus();
   else if (mode.password) passwordInput.focus();
 }
 
+// Open the native browser dialog only when it is currently closed.
 function openDialog() {
   if (!dialog.open) dialog.showModal();
 }
 
+// Show the hard-coded demo credentials on this development-only screen.
 function showDemoSignIn() {
   setMode("signIn");
   description.textContent = `LOCAL DEMO ONLY — Email: ${demoCredentials.email} · Password: ${demoCredentials.password}. Temporary local test: username ${localAdminTestCredentials.username} · password ${localAdminTestCredentials.password}. Neither creates an account or grants real administrator privileges.`;
 }
 
+// Replace the account button text with initials, or restore its default label.
 function updateAccountButton(user) {
   if (user) {
     accountButton.textContent = (user.email || "account").slice(0, 2).toUpperCase();
@@ -191,16 +209,19 @@ function updateAccountButton(user) {
   }
 }
 
+// Prevent repeat submissions while a network request is still in progress.
 function setBusy(busy) {
   submitButton.disabled = busy;
   submitButton.textContent = busy ? "Please wait…" : modes[currentMode].submit;
 }
 
+// Log the full error for developers and show a short explanation to the user.
 function displayAuthError(error) {
   console.error("[TradeTracker] Account action failed.", error);
   showMessage(error.message || "The account request failed. Please try again.", "error");
 }
 
+// Remove the auth query parameter after the callback has been handled.
 function clearAuthCallback() {
   const url = new URL(window.location.href);
   if (url.searchParams.has("auth")) {
@@ -209,8 +230,10 @@ function clearAuthCallback() {
   }
 }
 
+// Validate the selected account action and call the matching Supabase method.
 async function submitAccountForm(event) {
   event.preventDefault();
+  // Without Supabase, accept only the two local UI-testing logins, never real sign-in.
   if (!client) {
     const username = emailInput.value.trim().toLowerCase();
     if (
@@ -252,11 +275,13 @@ async function submitAccountForm(event) {
     );
     return;
   }
+  // Use browser validation first so missing or malformed form fields are caught.
   if (!form.reportValidity()) return;
 
   const email = emailInput.value.trim();
   const password = passwordInput.value;
   const confirmation = confirmInput.value;
+  // Require the user to type the same password twice when creating or changing one.
   if ((currentMode === "signUp" || currentMode === "updatePassword") && password !== confirmation) {
     showMessage("The passwords do not match.", "error");
     confirmInput.focus();
@@ -265,6 +290,7 @@ async function submitAccountForm(event) {
 
   setBusy(true);
   try {
+    // Create a Supabase user and either sign them in or ask them to verify their email.
     if (currentMode === "signUp") {
       const { data, error } = await client.auth.signUp({
         email,
@@ -285,6 +311,7 @@ async function submitAccountForm(event) {
         setMode("verificationPending");
         showMessage("Verification email sent. Open the link to confirm your account.", "success");
       }
+    // Sign in with email and password, then reload to apply the session to all page data.
     } else if (currentMode === "signIn") {
       const { data, error } = await client.auth.signInWithPassword({ email, password });
       if (error) throw error;
@@ -292,6 +319,7 @@ async function submitAccountForm(event) {
       updateAccountButton(currentUser);
       window.location.reload();
       return;
+    // Email a password-recovery link that returns to this page in recovery mode.
     } else if (currentMode === "resetRequest") {
       const redirectTo = new URL(window.location.pathname, window.location.origin);
       redirectTo.searchParams.set("auth", "recovery");
@@ -301,6 +329,7 @@ async function submitAccountForm(event) {
       pendingAction = "recovery";
       setMode("verificationPending");
       showMessage("If an account exists for that email, a password reset link has been sent.", "success");
+    // Save the new password, then return to the account screen or leave guest mode.
     } else if (currentMode === "updatePassword") {
       const { data, error } = await client.auth.updateUser({ password });
       if (error) throw error;
@@ -315,6 +344,7 @@ async function submitAccountForm(event) {
       showMessage("Your password was updated.", "success");
     }
   } catch (error) {
+    // Supabase reports unverified accounts specially so the dialog can offer a resend.
     if (
       currentMode === "signIn" &&
       typeof error.message === "string" &&
@@ -328,10 +358,12 @@ async function submitAccountForm(event) {
     }
     displayAuthError(error);
   } finally {
+    // Re-enable the submit button even if the request failed.
     setBusy(false);
   }
 }
 
+// Resend the appropriate email after signup or password recovery.
 async function resendVerification() {
   if (!client || !verificationEmail) {
     showMessage("Enter your email address and try again.", "error");
@@ -356,6 +388,7 @@ async function resendVerification() {
   }
 }
 
+// Clear the remote Supabase session, or close the local mock session if one is active.
 async function signOut() {
   if (!client) {
     if (demoSession) {
@@ -389,6 +422,7 @@ async function signOut() {
   }
 }
 
+// Wire each visible account action to the function that implements it.
 accountButton.addEventListener("click", () => {
   if (!client && !demoEnabled) setMode("unavailable");
   else if (currentUser) setMode("account");
@@ -420,13 +454,16 @@ exitGuestButton.addEventListener("click", () => {
   }
 });
 form.addEventListener("submit", submitAccountForm);
+// Clicking the backdrop closes the dialog; clicking inside it does not.
 dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });
 
+// Read the public account config, initialize Supabase if available, and restore callbacks.
 const config = window.TRADE_TRACKER_AUTH_CONFIG;
 if (config?.url && config?.anonKey) {
   try {
+    // Load the account client and keep the account button updated when auth changes.
     client = await getAuthClient();
     client.auth.onAuthStateChange((event, session) => {
       currentUser = session?.user || null;
@@ -436,6 +473,7 @@ if (config?.url && config?.anonKey) {
         openDialog();
       }
     });
+    // Restore any existing session and handle links that returned from an email.
     const { data, error } = await client.auth.getSession();
     if (error) throw error;
     currentUser = data.session?.user || null;
@@ -457,12 +495,14 @@ if (config?.url && config?.anonKey) {
     }
     updateAccountButton(currentUser);
   } catch (error) {
+    // Keep the dashboard usable even if the optional account service is unavailable.
     client = null;
     console.error("[TradeTracker] Unable to initialize Supabase Auth.", error);
     setMode("unavailable");
     showMessage("Could not connect to the account service. Check the Auth configuration and try again.", "error");
   }
 } else {
+  // Without Supabase config, show demo screens only on local development hosts.
   demoEnabled = isLocalDevelopmentHost();
   if (demoEnabled && hasLocalAdminTestSession()) {
     demoSession = true;

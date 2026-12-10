@@ -1,3 +1,5 @@
+// Small, clearly labeled fallback records keep the dashboard usable if all sources fail.
+// Each record uses the same fields as a normalized row returned by data-fetcher.js.
 const sampleTrades = [
   { official: "Maya Chen", party: "Democrat", state: "CA", employment: "current", ticker: "NVDA", asset: "NVIDIA Corp.", type: "Purchase", range: "$15,001 – $50,000", amount: 32500, transactionDate: "2026-09-12", disclosureDate: "Sep 14, 2026", status: "Verified", initials: "MC" },
   { official: "Thomas Reed", party: "Republican", state: "OH", employment: "current", ticker: "LMT", asset: "Lockheed Martin", type: "Purchase", range: "$1,001 – $15,000", amount: 8000, transactionDate: "2026-09-11", disclosureDate: "Sep 13, 2026", status: "Verified", initials: "TR" },
@@ -20,8 +22,10 @@ const sampleTrades = [
   { official: "Isabel Rivera", party: "Democrat", state: "NJ", employment: "current", ticker: "NFLX", asset: "Netflix Inc.", type: "Sale", range: "$15,001 – $50,000", amount: 32500, transactionDate: "2026-08-27", disclosureDate: "Aug 30, 2026", status: "Verified", initials: "IR" }
 ];
 
+// These variables hold the data and view state while this page remains open.
 let trades = [];
 let lastFetchTime = Date.now();
+// Cache the page elements once so later functions can update them efficiently.
 const rowContainer = document.querySelector("#trade-rows");
 const searchInput = document.querySelector("#search-input");
 const typeFilter = document.querySelector("#type-filter");
@@ -35,11 +39,14 @@ let sortKey = "transactionDate";
 const tradePageSize = 10;
 let tradePage = 1;
 
+// Load trade data, choose a safe fallback, then refresh every dashboard section.
 async function loadTrades() {
   lastFetchTime = Date.now();
+  // The data module handles live data, cached snapshots, guest limits, and access delays.
   const { fetchTrades } = window.TradeTrackerData;
   const { trades: liveTrades, source, fetchedAt, snapshotAt, access } = await fetchTrades();
 
+  // Use normalized records when available; otherwise use the sample only when access allows.
   if (liveTrades !== null) {
     trades = liveTrades;
     if (source === "cached") {
@@ -52,7 +59,7 @@ async function loadTrades() {
       : "Live trade data is unavailable; showing the bundled sample.");
   }
 
-  // Update the topbar status indicator
+  // Tell the user whether these records are live, cached, delayed, or guest-limited.
   const liveStatus = document.querySelector(".live-status");
   if (liveStatus && fetchedAt) {
     const accessLabel = access.localTest
@@ -63,7 +70,7 @@ async function loadTrades() {
           ? "Guest · 150-day delayed snapshot"
           : "Signed out · 150-day delay";
     const fetchTime = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" }).format(new Date(fetchedAt));
-    // Find most recent valid transaction date
+    // Find the latest real transaction date, ignoring future-dated bad source records.
     const today = new Date().toISOString().slice(0, 10);
     const latestDate = trades
       .map(t => t.transactionDate)
@@ -76,12 +83,14 @@ async function loadTrades() {
     liveStatus.innerHTML = `<i></i> ${accessLabel}<span class="live-status-date">${source === "guest" ? "Snapshot generated" : `Checked ${fetchTime}`} · Latest trade: ${dataAsOf}</span>`;
   }
 
+  // Update the banner, metric cards, rows, risk cards, and related news.
   window.TradeTrackerGuest.renderGuestNotice(snapshotAt, access);
   updateDashboard();
   render();
   renderRiskAndDeals();
 }
 
+// Build one risk summary card from plain text supplied by the calculations below.
 function riskCard(title, value, detail, level) {
   const label = level === "high" ? "Higher" : level === "moderate" ? "Moderate" : level === "low" ? "Lower" : "Limited data";
   const card = document.createElement("article");
@@ -102,18 +111,22 @@ function riskCard(title, value, detail, level) {
   return card;
 }
 
+// Convert a date string to a Date object, or return null when it is missing or invalid.
 function parsedDate(value) {
   if (!value) return null;
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
+// Turn a numeric measurement into a simple label used by the risk-card color.
 function riskLevel(value, moderateAt, highAt) {
   if (value === null) return "unknown";
   return value >= highAt ? "high" : value >= moderateAt ? "moderate" : "low";
 }
 
+// Calculate disclosure-quality summaries and show reports related to possible deals.
 async function renderRiskAndDeals() {
+  // Count occurrences of each usable ticker so concentration can be measured.
   const riskMetrics = document.querySelector("#risk-metrics");
   const tradeCount = trades.length;
   const assetCounts = new Map();
@@ -124,6 +137,7 @@ async function renderRiskAndDeals() {
   const topAssetCount = Math.max(0, ...assetCounts.values());
   const concentration = tradeCount ? Math.round((topAssetCount / tradeCount) * 100) : null;
 
+  // Compare each transaction date with its filing date to measure reporting delays.
   const delays = trades.map((trade) => {
     const transactionDate = parsedDate(trade.transactionDate);
     const disclosureDate = parsedDate(trade.disclosureDate);
@@ -140,6 +154,7 @@ async function renderRiskAndDeals() {
     : null;
   const topAsset = [...assetCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
 
+  // Replace old risk cards with cards built from the current set of trades.
   riskMetrics.replaceChildren(
     riskCard(
       "Trade-count concentration",
@@ -161,12 +176,14 @@ async function renderRiskAndDeals() {
     )
   );
 
+  // News items matching this text pattern are leads to verify, not confirmed deals.
   const dealContainer = document.querySelector("#deal-watch-list");
   dealContainer.replaceChildren();
   try {
     const { news } = await window.TradeTrackerData.fetchNews();
     renderNewsPreview(news || []);
     const dealPattern = /\b(trade deal|trade agreement|deal talks|merger|acquisition|takeover|buyout|offer|rumou?r|potential deal|pending deal)\b/i;
+    // Keep only possible-deal headlines and show the five newest matching stories.
     const deals = (news || [])
       .filter((item) => dealPattern.test(`${item.title} ${item.summary}`))
       .sort((a, b) => b.date.localeCompare(a.date))
@@ -181,6 +198,7 @@ async function renderRiskAndDeals() {
     }
 
     deals.forEach((item) => {
+      // Build each card with safe text nodes, then link it only to an HTTPS source.
       const story = document.createElement("article");
       story.className = "deal-item";
       const heading = document.createElement("div");
@@ -223,9 +241,11 @@ async function renderRiskAndDeals() {
   }
 }
 
+// Show the three newest news items in the dashboard's compact news panel.
 function renderNewsPreview(news) {
   const container = document.querySelector("#news-preview-list");
   container.replaceChildren();
+  // Sort a copy so displaying news does not mutate the caller's array.
   const stories = [...news].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   if (stories.length === 0) {
     const emptyMessage = document.createElement("p");
@@ -251,6 +271,7 @@ function renderNewsPreview(news) {
 }
 
 // ─── Sector classifier (mirrors data-fetcher.js logic) ──────────────────────
+// Guess a broad industry from the asset name and ticker for the summary chart.
 function sectorFor(asset, ticker) {
   const text = `${asset} ${ticker}`.toLowerCase();
   if (/nvidia|amd|intel|qualcomm|broadcom|tsmc|applied material|lam research|kla|micron|marvell|arm|chip|semi/.test(text)) return "Technology";
@@ -262,7 +283,7 @@ function sectorFor(asset, ticker) {
   return "Other";
 }
 
-// ─── Dashboard metrics ───────────────────────────────────────────────────────
+// Recalculate the summary cards and charts whenever trade data or date range changes.
 function updateDashboard() {
   if (!trades.length) return;
 
@@ -272,7 +293,7 @@ function updateDashboard() {
   const now = new Date();
   const todayStr = now.toISOString().slice(0, 10);
 
-  // Determine cutoff for analytics based on selected range
+  // Convert the selected range into a date cutoff; null means use all available history.
   const analyticsCutoff = (() => {
     const d = new Date(now);
     if (rangeValue === "Last 6 months") d.setMonth(d.getMonth() - 6);
@@ -281,18 +302,18 @@ function updateDashboard() {
     return d.toISOString().slice(0, 10);
   })();
 
-  // Subset of trades used for analytics charts (respects range dropdown)
+  // Keep only trades inside the chosen range and never include future transactions.
   const analyticsTrades = analyticsCutoff
     ? trades.filter(t => t.transactionDate >= analyticsCutoff && t.transactionDate <= todayStr)
     : trades.filter(t => t.transactionDate <= todayStr);
 
   const fmt = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric" });
 
-  // Hero eyebrow date
+  // Stamp today's date into the dashboard heading.
   const heroEyebrow = document.querySelector("#hero-eyebrow");
   if (heroEyebrow) heroEyebrow.textContent = `PUBLIC DISCLOSURES · ${fmt.format(now).toUpperCase()}`;
 
-  // ── Week counts ────────────────────────────────────────────────────────────
+  // Compare the count of transactions in the latest seven days with the seven before.
   const weekStart = new Date(now); weekStart.setUTCDate(now.getUTCDate() - 7);
   const prevWeekStart = new Date(now); prevWeekStart.setUTCDate(now.getUTCDate() - 14);
   const weekStartStr = weekStart.toISOString().slice(0, 10);
@@ -313,7 +334,7 @@ function updateDashboard() {
     weekTrendEl.className = `trend ${weekUp ? "up" : "down"}`;
   }
 
-  // ── Reported volume ────────────────────────────────────────────────────────
+  // Add reported amount estimates and format the total as thousands, millions, or billions.
   const totalAmount = trades.reduce((sum, t) => sum + (t.amount || 0), 0);
   const volumeEl = document.querySelector("#volume-value");
   const volumeTrendEl = document.querySelector("#volume-trend");
@@ -324,14 +345,14 @@ function updateDashboard() {
   }
   if (volumeTrendEl) { volumeTrendEl.textContent = "365-day range"; volumeTrendEl.className = "trend"; }
 
-  // ── Top sector (uses full trades, not range-filtered) ────────────────────
+  // Count sectors across all loaded trades for the headline activity card.
   const sectorCounts = {};
   trades.forEach(t => {
     const s = sectorFor(t.asset || "", t.ticker || "");
     sectorCounts[s] = (sectorCounts[s] || 0) + 1;
   });
 
-  // Sector counts for analytics chart (range-filtered)
+  // Separately count sectors inside the selected range for the detailed chart.
   const analyticsSectorCounts = {};
   analyticsTrades.forEach(t => {
     const s = sectorFor(t.asset || "", t.ticker || "");
@@ -346,7 +367,7 @@ function updateDashboard() {
     if (topSectorPctEl) topSectorPctEl.textContent = `${pct}% of reported activity`;
   }
 
-  // ── Latest disclosure — exclude future-dated records (bad upstream data) ──
+  // Show the newest valid transaction, but protect the page from future dates in source data.
   const sorted = [...trades]
     .filter(t => t.transactionDate <= todayStr)
     .sort((a, b) => b.transactionDate.localeCompare(a.transactionDate));
@@ -365,13 +386,13 @@ function updateDashboard() {
     if (latestFiledEl) latestFiledEl.textContent = `Filed ${timeLabel} · ${officialTxCount} transaction${officialTxCount !== 1 ? "s" : ""}`;
   }
 
-  // ── Analytics: monthly bar chart ──────────────────────────────────────────
+  // Group selected transactions by year/month to draw the monthly bar chart.
   const monthCounts = {};
   analyticsTrades.forEach(t => {
     const month = t.transactionDate.slice(0, 7);
     monthCounts[month] = (monthCounts[month] || 0) + 1;
   });
-  // Show enough months to cover the selected range
+  // Limit the chart to a useful number of recent months for each selected range.
   const maxMonths = rangeValue === "Last 6 months" ? 6 : rangeValue === "Last 12 months" ? 12 : 24;
   const months = Object.keys(monthCounts).sort().slice(-maxMonths);
   const maxCount = Math.max(...months.map(m => monthCounts[m]), 1);
@@ -398,7 +419,7 @@ function updateDashboard() {
     chartLabels.innerHTML = months.map(m => `<span>${monthNames[parseInt(m.slice(5), 10) - 1]}</span>`).join("");
   }
 
-  // ── Analytics: buy/sell split ─────────────────────────────────────────────
+  // Count purchases and sales, then convert those counts to percentages.
   const purchases = analyticsTrades.filter(t => t.type === "Purchase").length;
   const sales = analyticsTrades.filter(t => t.type === "Sale").length;
   const buyPct = analyticsTrades.length > 0 ? Math.round((purchases / analyticsTrades.length) * 100) : 0;
@@ -428,7 +449,7 @@ function updateDashboard() {
   if (legendBuy) { legendBuy.dataset.portrait = `${buyPct}%`; legendBuy.dataset.tooltip = `Purchases · ${buyPct}%|+ Buying leads|- Ranges are estimates`; }
   if (legendSell) { legendSell.dataset.portrait = `${sellPct}%`; legendSell.dataset.tooltip = `Sales · ${sellPct}%|+ Useful context|- May be rebalancing`; }
 
-  // ── Analytics: sector breakdown chart ────────────────────────────────────
+  // Draw up to four horizontal bars for the most active sectors in this range.
   const sectorChart = document.querySelector("#sector-chart");
   if (sectorChart) {
     const sectorEntries = Object.entries(analyticsSectorCounts).sort((a, b) => b[1] - a[1]).slice(0, 4);
@@ -441,11 +462,13 @@ function updateDashboard() {
     sectorChart.innerHTML = `<div class="chart-title"><span>Top sectors by volume</span><small>reported ranges</small></div>${rows}`;
   }
 
-  // Re-wire tooltips for any dynamically created elements
+  // Attach tooltip behavior to chart elements that were just created.
   wireTooltips();
 }
 
+// Filter, sort, and paginate the complete set of currently loaded trade records.
 function render() {
+  // Apply each dropdown filter and the free-text search before sorting.
   const query = searchInput.value.trim().toLowerCase();
   const filtered = trades
     .filter((trade) => (typeFilter.value === "all" || trade.type === typeFilter.value))
@@ -457,11 +480,13 @@ function render() {
       const second = sortKey === "amount" ? b.amount : b[sortKey];
       return (first > second ? 1 : first < second ? -1 : 0) * sortDirection;
     });
+  // Work out which slice of the filtered results belongs on the current page.
   const totalPages = Math.max(1, Math.ceil(filtered.length / tradePageSize));
   tradePage = Math.min(tradePage, totalPages);
   const start = (tradePage - 1) * tradePageSize;
   const visibleTrades = filtered.slice(start, start + tradePageSize);
 
+  // Convert the visible trade records into table rows.
   rowContainer.innerHTML = visibleTrades.map((trade) => `
     <tr>
       <td><div class="official-cell"><span class="official-initial">${trade.initials}</span><span class="official-name">${trade.official}<small>${trade.party} · ${trade.state} · ${trade.employment === "current" ? "Current" : "Former"}</small></span></div></td>
@@ -474,6 +499,7 @@ function render() {
     </tr>
   `).join("");
 
+  // Update empty-state text, page counts, and navigation-button disabled states.
   emptyState.classList.toggle("hidden", filtered.length > 0);
   recordCount.textContent = `${filtered.length} record${filtered.length === 1 ? "" : "s"}`;
   const rangeStart = filtered.length > 0 ? start + 1 : 0;
@@ -484,6 +510,7 @@ function render() {
   document.querySelector("#trade-next").disabled = tradePage === totalPages;
 }
 
+// Clicking a table heading changes the sort field and reloads the table.
 document.querySelectorAll(".sort-button").forEach((button) => {
   button.addEventListener("click", () => {
     const nextKey = button.dataset.sort;
@@ -492,11 +519,13 @@ document.querySelectorAll(".sort-button").forEach((button) => {
     loadTrades();
   });
 });
+// Any changed filter starts the result list again at page one.
 [searchInput, typeFilter, partyFilter, employmentFilter].forEach((control) => control.addEventListener("input", () => {
   tradePage = 1;
   render();
 }));
 document.querySelector("#clear-filters").addEventListener("click", () => {
+  // Restore every filter to its default value and show the first result page.
   searchInput.value = "";
   typeFilter.value = "all";
   partyFilter.value = "all";
@@ -506,18 +535,22 @@ document.querySelector("#clear-filters").addEventListener("click", () => {
 });
 
 const toast = document.querySelector("#toast");
+// Display a short-lived status message without interrupting the user's current task.
 function notify(message) {
   toast.textContent = message;
   toast.classList.add("show");
   window.setTimeout(() => toast.classList.remove("show"), 2400);
 }
+// The export button currently explains that a download provider is not connected.
 document.querySelector("#export-button").addEventListener("click", () => notify("Export prepared — connect a data provider to download live records."));
+// Expand or collapse the educational signal cards and update the button label.
 document.querySelector("#signals-toggle").addEventListener("click", () => {
   const signals = document.querySelector("#signals");
   const visible = signals.classList.toggle("hidden") === false;
   document.querySelector("#signals-toggle").textContent = visible ? "Hide signals" : "View signals";
   if (visible) signals.scrollIntoView({ behavior: "smooth", block: "start" });
 });
+// Move one page backward or forward through the filtered table.
 document.querySelector("#trade-prev").addEventListener("click", () => {
   tradePage -= 1;
   render();
@@ -527,6 +560,7 @@ document.querySelector("#trade-next").addEventListener("click", () => {
   render();
 });
 document.querySelector("#watchlist-see-all").addEventListener("click", () => {
+  // Clear filters before jumping to the disclosure table from the watchlist.
   searchInput.value = "";
   typeFilter.value = "all";
   partyFilter.value = "all";
@@ -536,17 +570,21 @@ document.querySelector("#watchlist-see-all").addEventListener("click", () => {
   document.querySelector("#officials").scrollIntoView({ behavior: "smooth", block: "start" });
 });
 document.querySelector("#theme-toggle").addEventListener("click", () => {
+  // Switch the theme, update the button's accessible label, and remember the choice.
   const dark = document.body.classList.toggle("dark-mode");
   document.querySelector("#theme-toggle").textContent = dark ? "☀" : "☾";
   document.querySelector("#theme-toggle").setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
   localStorage.setItem("public-ledger-theme", dark ? "dark" : "light");
 });
 if (localStorage.getItem("public-ledger-theme") === "dark") {
+  // Restore the last selected dark theme when the page loads again.
   document.body.classList.add("dark-mode");
   document.querySelector("#theme-toggle").textContent = "☀";
 }
+// Recalculate charts immediately after the user chooses a different time range.
 document.querySelector("#analytics-range").addEventListener("change", () => updateDashboard());
 
+// Attach the same mouse, keyboard, and click behavior to all current or new chart tips.
 function wireTooltips(root) {
   (root || document).querySelectorAll("[data-tooltip]").forEach((element) => {
     if (element.dataset.tooltipWired) return; // avoid double-wiring
@@ -570,6 +608,7 @@ wireTooltips();
 
 const analyticsTooltip = document.querySelector("#analytics-tooltip");
 document.body.classList.add("analytics-custom-tooltip");
+// Position and populate the floating tooltip beside the chart item being inspected.
 function showAnalyticsTooltip(element) {
   const detail = document.querySelector("#analytics").classList.contains("analytics-detail-mode");
   const [title, positive, caution] = element.dataset.tooltip.split("|");
@@ -583,10 +622,12 @@ function showAnalyticsTooltip(element) {
   analyticsTooltip.style.left = `${left}px`;
   analyticsTooltip.style.top = `${Math.max(8, bounds.top - analyticsTooltip.offsetHeight - 12)}px`;
 }
+// Hide the floating tooltip after the pointer or keyboard focus leaves its chart item.
 function hideAnalyticsTooltip() {
   analyticsTooltip.classList.remove("show");
 }
 
+// Draw the initial empty table, then load real or cached trade data.
 render();
 loadTrades();
 
@@ -595,10 +636,12 @@ loadTrades();
 const REFRESH_MS = 2 * 60 * 60 * 1000;
 
 setInterval(() => {
+  // Do not refresh hidden pages or guest sessions, which are limited to bundled snapshots.
   if (!document.hidden && !window.TradeTrackerGuest.isGuestMode()) loadTrades();
 }, REFRESH_MS);
 
 // Also refresh when the user returns to the tab if 2+ hours have passed.
 document.addEventListener("visibilitychange", () => {
+  // Refresh once when returning to the tab if the normal two-hour timer has elapsed.
   if (!document.hidden && !window.TradeTrackerGuest.isGuestMode() && Date.now() - lastFetchTime >= REFRESH_MS) loadTrades();
 });

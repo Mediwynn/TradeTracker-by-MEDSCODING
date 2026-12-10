@@ -1,3 +1,5 @@
+// Include the main Android app as a Gradle project.
 include ':app'
 
+// Let Capacitor add its Android project module to this build.
 apply from: 'capacitor.settings.gradle'

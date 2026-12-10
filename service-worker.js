@@ -1,4 +1,6 @@
+// Change this name whenever the cached app files change; old versions are then removed.
 const CACHE_NAME = "tradetracker-v13";
+// These files make up the app's offline shell, including local fallback data.
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -32,11 +34,13 @@ const BYPASS_ORIGINS = [
 ];
 
 self.addEventListener("install", (event) => {
+  // Cache the app shell before marking this worker active, then take control promptly.
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));
   self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
+  // Delete caches from older versions so stale app files are not reused.
   event.waitUntil(
     caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
   );
@@ -44,6 +48,7 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
+  // Read the requested address so external live feeds can skip the offline cache.
   const requestUrl = new URL(event.request.url);
 
   // Always bypass cache for external live-data sources.
@@ -61,6 +66,7 @@ self.addEventListener("fetch", (event) => {
     fetch(event.request)
       .then((response) => {
         if (event.request.method === "GET" && response.ok) {
+          // Save a successful response for offline use without delaying this page load.
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
         }

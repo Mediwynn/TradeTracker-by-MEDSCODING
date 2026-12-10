@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- These settings describe the page, its mobile sizing, and its browser icon/colors. -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="TradeTracker by MEDSCODING tracks publicly disclosed government official stock trades and related news." />
@@ -13,7 +14,9 @@
     <meta name="theme-color" content="#17345e" />
   </head>
   <body>
+    <!-- This wrapper keeps the whole dashboard aligned and responsive. -->
     <div class="app-shell">
+      <!-- The top bar contains the brand, section links, data status, theme, and account controls. -->
       <header class="topbar">
         <a class="brand" href="#" aria-label="TradeTracker by MEDSCODING home">
           <span class="brand-mark">TT</span>
@@ -35,12 +38,15 @@
         </div>
       </header>
 
+      <!-- JavaScript fills this main area with data while HTML provides the page structure. -->
       <main id="dashboard" class="page">
+        <!-- This banner changes its text and buttons to match the user's data-access mode. -->
         <aside class="guest-mode-banner hidden" id="guest-mode-banner" role="status">
           <span data-guest-copy></span>
           <button class="guest-exit-button" type="button" data-exit-guest>Exit guest mode</button>
           <a class="guest-exit-button hidden" href="index.html?auth=signin" data-signin-link>Sign in for current data</a>
         </aside>
+        <!-- The hero introduces the dashboard and offers the signal/export actions. -->
         <section class="hero">
           <div>
             <p class="eyebrow" id="hero-eyebrow">PUBLIC DISCLOSURES</p>
@@ -53,6 +59,7 @@
           </div>
         </section>
 
+        <!-- These four cards are populated from the latest loaded trade records. -->
         <section class="metric-grid" aria-label="Market activity overview">
           <article class="metric-card">
             <div class="metric-label">Trades this week <span class="trend up" id="week-trend"></span></div>
@@ -76,6 +83,7 @@
           </article>
         </section>
 
+        <!-- Optional educational cards are hidden until the user selects "View signals". -->
         <section class="signals-section hidden" id="signals">
           <div class="panel-heading signals-heading">
             <div>
@@ -113,6 +121,7 @@
           </div>
         </section>
 
+        <!-- These cards summarize disclosure data quality and clearly label unverified deal leads. -->
         <section class="risk-watch-section" id="risk-watch">
           <div class="panel-heading risk-watch-heading">
             <div>
@@ -138,7 +147,9 @@
           </div>
         </section>
 
+        <!-- The main content pairs the searchable trade table with news and watchlist panels. -->
         <section class="content-grid">
+          <!-- This panel is the searchable, sortable, paginated list of trade disclosures. -->
           <div class="panel trade-panel" id="officials">
             <div class="panel-heading">
               <div>
@@ -180,6 +191,7 @@
               <button class="filter-button" id="clear-filters">Clear</button>
             </div>
             <div class="table-wrap">
+            <!-- JavaScript inserts one row per visible trade into this table body. -->
               <table>
                 <thead>
                   <tr>
@@ -210,6 +222,7 @@
             </div>
           </div>
 
+          <!-- The sidebar holds compact news and sample watchlist information. -->
           <aside class="side-column">
             <section class="panel activity-panel" id="news">
               <div class="panel-heading compact">
@@ -250,6 +263,7 @@
           </aside>
         </section>
 
+        <!-- These summaries and charts are recalculated from the loaded trade records. -->
         <section class="analytics-section" id="analytics">
           <div class="panel-heading analytics-heading">
             <div>
@@ -299,6 +313,7 @@
           <p class="analytics-note">Analytics are calculated from the public disclosures currently loaded into the app. Live history will expand as new filings are ingested.</p>
         </section>
 
+        <!-- These links let readers check the original feeds and how the app uses them. -->
         <section class="sources-section" id="sources">
           <div class="panel-heading">
             <div>
@@ -326,11 +341,14 @@
           </div>
         </section>
       </main>
+      <!-- The footer provides the app's public identity and general attribution. -->
       <footer><span>PUBLIC LEDGER</span><span>Independent · Transparent · Public data</span><span>© 2026 Public Ledger</span></footer>
     </div>
 
+    <!-- JavaScript places temporary chart explanations and status messages in these elements. -->
     <div class="analytics-tooltip" id="analytics-tooltip" role="status"></div>
     <div class="toast" id="toast" role="status"></div>
+    <!-- This accessible dialog contains sign-in, signup, reset, and guest-mode controls. -->
     <dialog class="account-dialog" id="account-dialog" aria-labelledby="account-title" aria-describedby="account-description">
       <section class="account-card">
         <button class="account-close" id="account-close" type="button" aria-label="Close account dialog">×</button>
@@ -372,12 +390,14 @@
         <p class="account-footnote">TradeTracker remains public. Signed-out data is delayed by at least 150 days; signing in is optional.</p>
       </section>
     </dialog>
+    <!-- Load shared account, guest, and data helpers before the dashboard code that uses them. -->
     <script src="auth-config.js"></script>
     <script src="guest-mode.js"></script>
     <script src="data-fetcher.js"></script>
     <script src="app.js"></script>
     <script type="module" src="auth.js"></script>
     <script>
+      // Offline caching is available only in browsers that implement service workers.
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => navigator.serviceWorker.register("service-worker.js?v=13"));
       }

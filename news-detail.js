@@ -1,3 +1,4 @@
+// These sample articles are shown only when a live or cached story is unavailable.
 const articles = {
 
   defense: {
@@ -55,15 +56,14 @@ const articles = {
   }
 
 };
-
-
-
+// Turn publisher-provided HTML entities into readable text, then remove any markup.
 function cleanSummary(value) {
   const decoded = document.createElement("textarea");
   decoded.innerHTML = value || "";
   return decoded.value.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
 }
 
+// Place an article's text into the detail page and hide its source link when absent.
 function renderArticle(article) {
   document.querySelector("#news-source").textContent = article.source + " · " + article.time.toUpperCase();
   document.querySelector("#news-category").textContent = article.category;
@@ -75,16 +75,20 @@ function renderArticle(article) {
   else originalLink.remove();
 }
 
+// Read the story ID from the page address and display matching current or fallback news.
 async function loadArticle() {
+  // The ID after ?id= selects one story; defense is the safe sample fallback.
   const articleId = new URLSearchParams(window.location.search).get("id");
   const fallback = articles[articleId] || articles.defense;
   try {
+    // Load the news pipeline and keep the guest/signed-out notice in sync.
     const { fetchNews } = window.TradeTrackerData;
     const { news: liveNews, snapshotAt, access } = await fetchNews();
     window.TradeTrackerGuest.renderGuestNotice(snapshotAt, access);
     const pool = liveNews || [];
     const liveArticle = pool.find((item) => item.id === articleId);
     if (!liveArticle) {
+      // Do not leak a recent story to signed-out users when it is outside their date window.
       if (access.delayed) {
         return renderArticle({
           source: access.guest ? "GUEST SNAPSHOT" : "DELAYED PUBLIC ACCESS",
@@ -111,6 +115,7 @@ async function loadArticle() {
       original: liveArticle.originalUrl
     });
   } catch (error) {
+    // Log the loading problem and show safe cached/sample content instead of a blank page.
     console.error("Unable to load the live news article.", error);
     const access = await window.TradeTrackerData.getDataAccess();
     window.TradeTrackerGuest.renderGuestNotice(null, access);

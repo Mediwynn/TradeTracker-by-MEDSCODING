@@ -1,9 +1,7 @@
 <!doctype html>
-
 <html lang="en">
-
   <head>
-
+    <!-- Define the mobile viewport and the shared stylesheet used by every page. -->
     <meta charset="UTF-8" />
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,17 +11,17 @@
     <link rel="stylesheet" href="styles.css" />
 
   </head>
-
   <body>
-
+    <!-- Center the article and keep it within a comfortable reading width. -->
     <main class="news-detail-page">
-
+      <!-- Show access limits here too, so article pages explain why a story may be hidden. -->
       <aside class="guest-mode-banner hidden" id="guest-mode-banner" role="status">
         <span data-guest-copy></span>
         <button class="guest-exit-button" type="button" data-exit-guest>Exit guest mode</button>
         <a class="guest-exit-button hidden" href="index.html?auth=signin" data-signin-link>Sign in for current data</a>
       </aside>
 
+      <!-- JavaScript fills these fields with the selected article and its original link. -->
       <article class="panel news-detail-card">
 
         <span class="news-source" id="news-source"></span>
@@ -43,6 +41,7 @@
       </article>
 
     </main>
+    <!-- Load shared data helpers before the article-specific renderer. -->
     <script src="auth-config.js"></script>
     <script src="guest-mode.js"></script>
     <script src="data-fetcher.js"></script>

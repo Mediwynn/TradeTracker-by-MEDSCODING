@@ -1,5 +1,7 @@
+# Name shown in GitHub's Actions tab.
 name: Deploy TradeTracker
 
+# Deploy after main changes, manually, or after a successful data refresh.
 on:
   push:
     branches: ["main"]
@@ -8,31 +10,40 @@ on:
     workflows: ["Update TradeTracker data"]
     types: [completed]
 
+# Grant only the permissions needed to publish a GitHub Pages site.
 permissions:
   contents: read
   pages: write
   id-token: write
 
+# Avoid two simultaneous deployments changing the same Pages site.
 concurrency:
   group: pages
   cancel-in-progress: true
 
+# The deploy job uploads the repository files as the website.
 jobs:
   deploy:
+    # A data-triggered deployment runs only if the data workflow succeeded.
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    # GitHub Pages provides the environment URL after deployment.
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
+      # Download the exact code revision that triggered deployment.
       - name: Checkout
         uses: actions/checkout@v4
+      # Prepare the hosted GitHub Pages environment.
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      # Package the website files from the repository root.
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      # Publish the uploaded website files and expose the resulting site URL.
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

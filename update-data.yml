@@ -1,23 +1,32 @@
+# Give this scheduled GitHub Actions workflow a readable name.
 name: Update TradeTracker data
 
+# Run daily and allow a person to start the same workflow manually.
 on:
   schedule:
     - cron: "17 5 * * *"
   workflow_dispatch:
 
+# The workflow needs write access because it commits refreshed snapshot files.
 permissions:
   contents: write
 
+# A job is a group of steps that GitHub runs on a temporary Linux machine.
 jobs:
   update:
+    # Use GitHub's hosted Ubuntu runner for the Node.js data updater.
     runs-on: ubuntu-latest
     steps:
+      # Download the repository files into the temporary runner.
       - uses: actions/checkout@v4
+      # Install the selected Node.js runtime before executing the script.
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # Fetch sources and regenerate the JSON data snapshots.
       - name: Generate 365-day feeds
         run: node scripts/update-data.mjs
+      # Commit only changed snapshots, then publish that automated update.
       - name: Commit refreshed feeds
         run: |
           git config user.name "TradeTracker data bot"

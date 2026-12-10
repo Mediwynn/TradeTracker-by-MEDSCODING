@@ -1,9 +1,7 @@
 <!doctype html>
-
 <html lang="en">
-
   <head>
-
+    <!-- Describe this page to browsers and search tools and set its mobile viewport. -->
     <meta charset="UTF-8" />
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,9 +9,8 @@
     <meta name="description" content="Relevant government and market news from the last 365 days." />
 
     <script>
-
+      // Apply the stored theme before drawing the page to avoid a bright-theme flash.
       if (localStorage.getItem("public-ledger-theme") === "dark") document.documentElement.classList.add("dark-mode");
-
     </script>
 
     <title>News · TradeTracker</title>
@@ -21,19 +18,20 @@
     <link rel="stylesheet" href="styles.css" />
 
   </head>
-
   <body>
-
+    <!-- Keep the news browser centered and readable on large and small screens. -->
     <main class="news-list-page">
-
+      <!-- Return to the news section of the main dashboard. -->
       <a class="back-link" href="index.html#news">← Back to TradeTracker</a>
 
+      <!-- Guest mode updates this banner with its limits and a way to leave guest mode. -->
       <aside class="guest-mode-banner hidden" id="guest-mode-banner" role="status">
         <span data-guest-copy></span>
         <button class="guest-exit-button" type="button" data-exit-guest>Exit guest mode</button>
         <a class="guest-exit-button hidden" href="index.html?auth=signin" data-signin-link>Sign in for current data</a>
       </aside>
 
+      <!-- Search, sort, filter, and pagination controls are wired by news-list.js. -->
       <section class="panel news-browser">
 
         <div class="panel-heading">
@@ -58,6 +56,7 @@
 
         </div>
 
+        <!-- These controls let users narrow the feed without changing the saved data. -->
         <div class="news-controls">
 
           <label class="search-box">
@@ -106,6 +105,7 @@
 
         </div>
 
+        <!-- Scripts fill these placeholders with the result range, items, and page count. -->
         <p class="news-range" id="news-range"></p>
 
         <p class="news-showing" id="news-showing"></p>
@@ -114,6 +114,7 @@
 
         <p class="news-empty hidden" id="news-empty">No news matches these filters.</p>
 
+        <!-- These buttons move through pages after filtering and sorting. -->
         <div class="news-pagination" aria-label="News pages">
 
           <button class="page-button" id="news-prev" aria-label="Previous news page">←</button>
@@ -127,6 +128,7 @@
       </section>
 
     </main>
+    <!-- Load config and shared helpers before the code that renders news. -->
     <script src="auth-config.js"></script>
     <script src="guest-mode.js"></script>
     <script src="data-fetcher.js"></script>
