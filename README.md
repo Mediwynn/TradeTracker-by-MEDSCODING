@@ -99,7 +99,14 @@ The 150-day delay is a display filter, not a security boundary: the underlying s
 
 ## Sharing
 
-Send `TradeTracker.url` to any Windows user. They can double-click it to open the hosted app at:
+The [`share/`](./share/) folder contains the launchers to share with testers:
+
+- Windows desktop users can double-click `TradeTracker-Desktop.url` to open the hosted app in their default browser.
+- Mobile users can open `TradeTracker-Mobile.html` and tap **Open TradeTracker**. The page also explains how to add the app to a phone's home screen.
+
+These are launch links to the public hosted website, not native installers. The folder contains no source code, account credentials, or private configuration. An internet connection is required.
+
+The existing [`TradeTracker.url`](./TradeTracker.url) at the project root is also a Windows shortcut to the same hosted app:
 
 https://mediwynn.github.io/TradeTracker-by-MEDSCODING/
 
