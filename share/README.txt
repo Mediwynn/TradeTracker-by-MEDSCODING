@@ -1,20 +1,15 @@
-TradeTracker test launchers
-
-Share this folder to let testers open the public hosted app. It contains
-launch links only; it does not include app source code, account credentials,
-or private configuration.
+TradeTracker native test builds
 
 Windows desktop:
-  Double-click TradeTracker-Desktop.url to open TradeTracker in the default
-  browser.
+  Run TradeTracker Setup 1.0.1.exe to install the native desktop app.
+  The installer creates a desktop shortcut. Windows may show a security
+  prompt because this test build is not code-signed.
 
-Mobile:
-  Open TradeTracker-Mobile.html in a browser and tap "Open TradeTracker".
-  In the app, use the browser's Add to Home Screen / Install app option if
-  you want a home-screen icon.
+Android:
+  Transfer TradeTracker-Android-debug.apk to the phone and open it to install
+  the native app. Android may ask you to allow installs from the app used to
+  open the APK. This is a debug-signed test build, not a Play Store release.
 
-Hosted app:
-  https://mediwynn.github.io/TradeTracker-by-MEDSCODING/
-
-An internet connection is required. The hosted app is the same public
-website for desktop and mobile; this folder is not a native app installer.
+The installer and APK package the native app; the app still requires an
+internet connection for live feeds and account sign-in. This share folder
+contains no source code or private account configuration.

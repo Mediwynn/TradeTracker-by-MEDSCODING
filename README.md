@@ -99,14 +99,16 @@ The 150-day delay is a display filter, not a security boundary: the underlying s
 
 ## Sharing
 
-The [`share/`](./share/) folder contains the launchers to share with testers:
+The [`share/`](./share/) folder contains native test builds to share with testers:
 
-- Windows desktop users can double-click `TradeTracker-Desktop.url` to open the hosted app in their default browser.
-- Mobile users can open `TradeTracker-Mobile.html` and tap **Open TradeTracker**. The page also explains how to add the app to a phone's home screen.
+- Windows desktop users can run `TradeTracker Setup 1.0.1.exe` to install the native desktop app.
+- Android users can install `TradeTracker-Android-debug.apk` on their device. It is a debug-signed test build, not a Play Store release.
 
-These are launch links to the public hosted website, not native installers. The folder contains no source code, account credentials, or private configuration. An internet connection is required.
+The Windows installer is unsigned, so Windows may show a security prompt. Android may ask permission to install APKs from the app used to open the file. Both native apps require an internet connection for live feeds and account sign-in. The share folder contains no source code or private account configuration.
 
-The existing [`TradeTracker.url`](./TradeTracker.url) at the project root is also a Windows shortcut to the same hosted app:
+The large installer/APK files are local distribution builds and are excluded from Git; share the generated files in `share/` directly with testers.
+
+For the browser version, open:
 
 https://mediwynn.github.io/TradeTracker-by-MEDSCODING/
 

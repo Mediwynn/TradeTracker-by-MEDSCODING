@@ -17,8 +17,8 @@ android {
         // These values identify the installed app and its minimum Android version.
         applicationId "com.medscoding.tradetracker"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "1.0.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         // Tell Android how to ignore development files while packaging the web app.
         aaptOptions {

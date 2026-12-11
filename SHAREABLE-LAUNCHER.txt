@@ -1,11 +1,11 @@
-TradeTracker shareable launchers
+TradeTracker native test builds
 
-Share the contents of the share folder with testers:
+Share the contents of the share folder with testers who need the native app:
 
-- Windows: double-click TradeTracker-Desktop.url.
-- Mobile: open TradeTracker-Mobile.html and tap Open TradeTracker. From the
-  hosted app, use the browser menu to add it to the home screen if desired.
+- Windows: run TradeTracker Setup 1.0.1.exe to install the desktop app.
+- Android: open TradeTracker-Android-debug.apk on the device to install the
+  app. It is a debug-signed test build, not a Play Store release.
 
-Both launchers open the hosted TradeTracker website. The folder contains no
-source code or private configuration. An internet connection and a modern
-browser are required.
+The Windows installer is unsigned and may show a Windows security prompt.
+The native apps require an internet connection for live feeds and sign-in.
+The folder contains no source code or private account configuration.
