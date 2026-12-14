@@ -71,10 +71,12 @@ After changing app files, run `npm run cap:sync` before rebuilding the native ap
 The dashboard remains public. Signed-out visitors can browse disclosures and news with a minimum 150-day publication delay. To enable account creation and sign-in for current available data:
 
 1. Create a Supabase project and enable Email as an authentication provider.
-2. In Supabase Auth URL configuration, set the site URL to `https://mediwynn.github.io/TradeTracker-by-MEDSCODING/` and allow that URL plus your local development URL (for example, `http://localhost:8765/**`) as redirect URLs.
+2. In Supabase Auth URL configuration, set the site URL to `https://mediwynn.github.io/TradeTracker-by-MEDSCODING/` and allow `https://mediwynn.github.io/TradeTracker-by-MEDSCODING/**` plus your local development URL (for example, `http://localhost:8765/**`) as redirect URLs.
 3. Keep email confirmations enabled to require verification for new sign-ups.
-4. Set `url` and the project's **publishable/anon key** in `auth-config.js`. These are public client credentials; never put a Supabase service-role key in this browser app.
+4. Set `url`, the project's **publishable/anon key**, and `redirectUrl` in `auth-config.js`. The redirect URL should be the hosted app page where email verification and password recovery finish. These are public client settings; never put a Supabase service-role key in this app.
 5. Serve the app over HTTP(S), then use **Account** to create an account, verify the email link, sign in, or request a password reset. For example, run `python -m http.server 8765` in the project folder and open `http://localhost:8765/`.
+
+The desktop and mobile apps use the same Supabase email/password sign-in inside the native app. Verification and password-reset email links open the configured hosted website in a browser; after confirming an email or choosing a new password, return to the native app and sign in there. This avoids custom deep-link setup. Rebuild the desktop installer or sync and rebuild the mobile app after changing these files.
 
 Until configured, the Account button explains that sign-in is unavailable and the public dashboard continues to work with the 150-day delay. Authenticated users are stored by Supabase Auth in their browser session; this app does not currently store personal account data. Do not add private user data without first defining and enforcing database row-level security policies.
 

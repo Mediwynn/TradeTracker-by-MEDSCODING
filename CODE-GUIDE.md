@@ -41,7 +41,7 @@ The app tries to load public live feeds first. If a feed is unavailable, it can 
 | `styles.css` | Colors, spacing, responsive layouts, charts, and light/dark themes. |
 | `app.js` | Dashboard behavior: trade rows, search, filters, charts, risk summaries, tooltips, and refresh. |
 | `data-fetcher.js` | Live-source requests, local snapshot fallback, date filtering, and data normalization. |
-| `auth-config.js` | Public Supabase project URL and public client key; never put a secret service-role key here. |
+| `auth-config.js` | Public Supabase project URL/key and the hosted callback URL for email verification and password resets; never put a secret service-role key here. |
 | `auth-state.js` | Supabase client setup and local-only test-session helpers. |
 | `auth.js` | Account dialog, signup/sign-in/reset flows, and local UI-test login. |
 | `guest-mode.js` | Guest-session storage and the banner that explains access limits. |

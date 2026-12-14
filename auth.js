@@ -126,6 +126,15 @@ function showMessage(text, kind = "") {
   message.dataset.kind = kind;
 }
 
+// Route email links through the hosted app so native clients do not need custom URL schemes.
+function getAuthRedirectUrl(authState) {
+  const baseUrl = window.TRADE_TRACKER_AUTH_CONFIG?.redirectUrl ||
+    `${window.location.origin}${window.location.pathname}`;
+  const redirectUrl = new URL(baseUrl);
+  redirectUrl.searchParams.set("auth", authState);
+  return redirectUrl.href;
+}
+
 // Keep password visibility controls in sync with their input fields.
 function setPasswordVisibility(input, button, visible) {
   input.type = visible ? "text" : "password";
@@ -187,10 +196,10 @@ function setMode(modeName, { keepMessage = false } = {}) {
   // Tell users which email operation is pending and let them request another message.
   if (modeName === "verificationPending" && verificationEmail) {
     if (pendingAction === "recovery") {
-      description.textContent = `If an account exists for ${verificationEmail}, a password reset link has been sent. Check your inbox and spam folder.`;
+      description.textContent = `If an account exists for ${verificationEmail}, a password reset link has been sent. Open it in the hosted website, then return here to sign in.`;
       document.querySelector("#account-resend").textContent = "Resend reset link";
     } else {
-      description.textContent = `A verification link was sent to ${verificationEmail}. Check your inbox and spam folder.`;
+      description.textContent = `A verification link was sent to ${verificationEmail}. Open it in the hosted website, then return here to sign in.`;
       document.querySelector("#account-resend").textContent = "Resend verification email";
     }
   }
@@ -308,7 +317,7 @@ async function submitAccountForm(event) {
         email,
         password,
         options: {
-          emailRedirectTo: `${window.location.origin}${window.location.pathname}?auth=verified`,
+          emailRedirectTo: getAuthRedirectUrl("verified"),
         },
       });
       if (error) throw error;
@@ -321,7 +330,7 @@ async function submitAccountForm(event) {
       } else {
         pendingAction = "signup";
         setMode("verificationPending");
-        showMessage("Verification email sent. Open the link to confirm your account.", "success");
+        showMessage("Verification email sent. Open the link to confirm your account, then return here and sign in.", "success");
       }
     // Sign in with email and password, then reload to apply the session to all page data.
     } else if (currentMode === "signIn") {
@@ -333,9 +342,9 @@ async function submitAccountForm(event) {
       return;
     // Email a password-recovery link that returns to this page in recovery mode.
     } else if (currentMode === "resetRequest") {
-      const redirectTo = new URL(window.location.pathname, window.location.origin);
-      redirectTo.searchParams.set("auth", "recovery");
-      const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo: redirectTo.href });
+      const { error } = await client.auth.resetPasswordForEmail(email, {
+        redirectTo: getAuthRedirectUrl("recovery"),
+      });
       if (error) throw error;
       verificationEmail = email;
       pendingAction = "recovery";
@@ -353,7 +362,7 @@ async function submitAccountForm(event) {
         return;
       }
       setMode("account");
-      showMessage("Your password was updated.", "success");
+      showMessage("Your password was updated. Return to your app and sign in with the new password.", "success");
     }
   } catch (error) {
     // Supabase reports unverified accounts specially so the dialog can offer a resend.
@@ -384,9 +393,13 @@ async function resendVerification() {
   try {
     const result = pendingAction === "recovery"
       ? await client.auth.resetPasswordForEmail(verificationEmail, {
-        redirectTo: `${window.location.origin}${window.location.pathname}?auth=recovery`,
+        redirectTo: getAuthRedirectUrl("recovery"),
       })
-      : await client.auth.resend({ type: "signup", email: verificationEmail });
+      : await client.auth.resend({
+        type: "signup",
+        email: verificationEmail,
+        options: { emailRedirectTo: getAuthRedirectUrl("verified") },
+      });
     const { error } = result;
     if (error) throw error;
     showMessage(
@@ -504,7 +517,12 @@ if (config?.url && config?.anonKey) {
       clearAuthCallback();
       setMode(currentUser ? "account" : "signIn");
       openDialog();
-      showMessage(currentUser ? "Your email was verified." : "Email verification completed. Sign in to continue.", "success");
+      showMessage(
+        currentUser
+          ? "Your email was verified. You can return to your app and sign in."
+          : "Email verification completed. Return to your app and sign in, or sign in here.",
+        "success",
+      );
     }
     if (authCallback === "signin") {
       clearAuthCallback();
