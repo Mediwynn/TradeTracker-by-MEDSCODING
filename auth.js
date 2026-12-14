@@ -14,6 +14,8 @@ const description = document.querySelector("#account-description");
 const emailInput = document.querySelector("#account-email");
 const passwordInput = document.querySelector("#account-password");
 const confirmInput = document.querySelector("#account-confirm-password");
+const passwordToggle = document.querySelector("#account-password-toggle");
+const confirmToggle = document.querySelector("#account-confirm-toggle");
 const emailField = document.querySelector("#account-email-field");
 const passwordField = document.querySelector("#account-password-field");
 const confirmField = document.querySelector("#account-confirm-field");
@@ -124,6 +126,14 @@ function showMessage(text, kind = "") {
   message.dataset.kind = kind;
 }
 
+// Keep password visibility controls in sync with their input fields.
+function setPasswordVisibility(input, button, visible) {
+  input.type = visible ? "text" : "password";
+  button.textContent = visible ? "Hide" : "Show";
+  button.setAttribute("aria-label", `${visible ? "Hide" : "Show"} password`);
+  button.setAttribute("aria-pressed", String(visible));
+}
+
 // Switch the dialog between sign-in, sign-up, reset, guest, and account screens.
 function setMode(modeName, { keepMessage = false } = {}) {
   // Stop immediately if a caller asks for a screen that has not been defined.
@@ -133,6 +143,8 @@ function setMode(modeName, { keepMessage = false } = {}) {
   if (currentMode !== modeName) {
     passwordInput.value = "";
     confirmInput.value = "";
+    setPasswordVisibility(passwordInput, passwordToggle, false);
+    setPasswordVisibility(confirmInput, confirmToggle, false);
   }
   // Match each input's required/hidden state to the selected screen.
   currentMode = modeName;
@@ -431,6 +443,12 @@ accountButton.addEventListener("click", () => {
   openDialog();
 });
 document.querySelector("#account-close").addEventListener("click", () => dialog.close());
+passwordToggle.addEventListener("click", () => {
+  setPasswordVisibility(passwordInput, passwordToggle, passwordInput.type === "password");
+});
+confirmToggle.addEventListener("click", () => {
+  setPasswordVisibility(confirmInput, confirmToggle, confirmInput.type === "password");
+});
 document.querySelector("#account-switch").addEventListener("click", () => {
   if (currentMode === "signUp" && demoEnabled) showDemoSignIn();
   else setMode(currentMode === "signUp" ? "signIn" : "signUp");

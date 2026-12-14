@@ -362,11 +362,17 @@
           </label>
           <label class="account-field" id="account-password-field">
             <span>Password</span>
-            <input id="account-password" name="password" type="password" autocomplete="current-password" minlength="8" />
+            <div class="account-input-wrap">
+              <input id="account-password" name="password" type="password" autocomplete="current-password" minlength="8" />
+              <button class="account-password-toggle" id="account-password-toggle" type="button" aria-controls="account-password" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
           </label>
           <label class="account-field hidden" id="account-confirm-field">
             <span>Confirm password</span>
-            <input id="account-confirm-password" name="confirm-password" type="password" autocomplete="new-password" minlength="8" />
+            <div class="account-input-wrap">
+              <input id="account-confirm-password" name="confirm-password" type="password" autocomplete="new-password" minlength="8" />
+              <button class="account-password-toggle" id="account-confirm-toggle" type="button" aria-controls="account-confirm-password" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
           </label>
           <p class="account-message" id="account-message" role="status" aria-live="polite"></p>
           <button class="primary-button account-submit" id="account-submit" type="submit">Sign in</button>
