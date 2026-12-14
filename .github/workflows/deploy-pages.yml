@@ -38,11 +38,14 @@ jobs:
       # Prepare the hosted GitHub Pages environment.
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      # Package the website files from the repository root.
+      # Generate only the web assets, excluding native projects and development files.
+      - name: Build web assets
+        run: npm run build:mobile
+      # Package only the generated website assets.
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: www
       # Publish the uploaded website files and expose the resulting site URL.
       - name: Deploy to GitHub Pages
         id: deployment
