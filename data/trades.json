@@ -24580,22 +24580,6 @@
     "party": "Unknown",
     "state": "CA",
     "employment": "current",
-    "ticker": "AVAV",
-    "asset": "AeroVironment, Inc. - Common Stock",
-    "type": "Purchase",
-    "range": "$1,001 - $15,000",
-    "amount": 8000,
-    "transactionDate": "2025-12-15",
-    "disclosureDate": "01/09/2026",
-    "status": "Verified",
-    "initials": "GC",
-    "sourceUrl": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20033762.pdf"
-  },
-  {
-    "official": "Gilbert Cisneros",
-    "party": "Unknown",
-    "state": "CA",
-    "employment": "current",
     "ticker": "AJINF",
     "asset": "AJINOMOTO CO INC",
     "type": "Sale",
@@ -25886,21 +25870,5 @@
     "status": "Verified",
     "initials": "TM",
     "sourceUrl": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20033670.pdf"
-  },
-  {
-    "official": "Cleo Fields",
-    "party": "Unknown",
-    "state": "LA",
-    "employment": "current",
-    "ticker": "SOUN",
-    "asset": "SoundHound AI, Inc. - Class A Common Stock",
-    "type": "Sale",
-    "range": "$1,001 - $15,000",
-    "amount": 8000,
-    "transactionDate": "2025-12-15",
-    "disclosureDate": "12/15/2025",
-    "status": "Verified",
-    "initials": "CF",
-    "sourceUrl": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20033616.pdf"
   }
 ]
