@@ -9232,54 +9232,6 @@
     "sourceUrl": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035190.pdf"
   },
   {
-    "official": "Michael Patrick Guest",
-    "party": "Unknown",
-    "state": "MS",
-    "employment": "current",
-    "ticker": "ABNB",
-    "asset": "Airbnb, Inc. - Class A Common Stock",
-    "type": "Sale",
-    "range": "$1,001 - $15,000",
-    "amount": 8000,
-    "transactionDate": "2025-12-16",
-    "disclosureDate": "08/13/2026",
-    "status": "Verified",
-    "initials": "MP",
-    "sourceUrl": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035130.pdf"
-  },
-  {
-    "official": "Michael Patrick Guest",
-    "party": "Unknown",
-    "state": "MS",
-    "employment": "current",
-    "ticker": "CVX",
-    "asset": "Chevron Corporation Common Stock",
-    "type": "Sale",
-    "range": "$1,001 - $15,000",
-    "amount": 8000,
-    "transactionDate": "2025-12-16",
-    "disclosureDate": "08/13/2026",
-    "status": "Verified",
-    "initials": "MP",
-    "sourceUrl": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035130.pdf"
-  },
-  {
-    "official": "Michael Patrick Guest",
-    "party": "Unknown",
-    "state": "MS",
-    "employment": "current",
-    "ticker": "ELF",
-    "asset": "e.l.f. Beauty, Inc. Common Stock",
-    "type": "Sale",
-    "range": "$1,001 - $15,000",
-    "amount": 8000,
-    "transactionDate": "2025-12-16",
-    "disclosureDate": "08/13/2026",
-    "status": "Verified",
-    "initials": "MP",
-    "sourceUrl": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035130.pdf"
-  },
-  {
     "official": "Richard Dean Dr McCormick",
     "party": "Unknown",
     "state": "GA",
@@ -24656,22 +24608,6 @@
     "sourceUrl": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035776.pdf"
   },
   {
-    "official": "August Lee Pfluger",
-    "party": "Unknown",
-    "state": "TX",
-    "employment": "current",
-    "ticker": "LLYVK",
-    "asset": "Liberty Media Corporation - Series C Liberty Live Common Stock",
-    "type": "Purchase",
-    "range": "$1,001 - $15,000",
-    "amount": 8000,
-    "transactionDate": "2025-12-16",
-    "disclosureDate": "01/13/2026",
-    "status": "Verified",
-    "initials": "AL",
-    "sourceUrl": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20033804.pdf"
-  },
-  {
     "official": "Gilbert Cisneros",
     "party": "Unknown",
     "state": "CA",
@@ -25198,22 +25134,6 @@
     "status": "Verified",
     "initials": "CF",
     "sourceUrl": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20033858.pdf"
-  },
-  {
-    "official": "Thomas H. Kean",
-    "party": "Unknown",
-    "state": "NJ",
-    "employment": "current",
-    "ticker": "LLYVK",
-    "asset": "Liberty Media Corporation - Series C Liberty Live Common Stock",
-    "type": "Purchase",
-    "range": "$1,001 - $15,000",
-    "amount": 8000,
-    "transactionDate": "2025-12-16",
-    "disclosureDate": "01/08/2026",
-    "status": "Verified",
-    "initials": "TH",
-    "sourceUrl": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20033821.pdf"
   },
   {
     "official": "Jonathan Jackson",
@@ -25824,22 +25744,6 @@
     "sourceUrl": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035147.pdf"
   },
   {
-    "official": "Julia Letlow",
-    "party": "Unknown",
-    "state": "LA",
-    "employment": "current",
-    "ticker": "URI",
-    "asset": "United Rentals, Inc. Common Stock",
-    "type": "Purchase",
-    "range": "$1,001 - $15,000",
-    "amount": 8000,
-    "transactionDate": "2025-12-16",
-    "disclosureDate": "01/01/2026",
-    "status": "Verified",
-    "initials": "JL",
-    "sourceUrl": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20030977.pdf"
-  },
-  {
     "official": "James French Hill",
     "party": "Unknown",
     "state": "AR",
@@ -25966,21 +25870,5 @@
     "status": "Verified",
     "initials": "RW",
     "sourceUrl": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20033783.pdf"
-  },
-  {
-    "official": "Tim Moore",
-    "party": "Unknown",
-    "state": "NC",
-    "employment": "current",
-    "ticker": "CBRL",
-    "asset": "Cracker Barrel Old Country Store, Inc. - Common Stock",
-    "type": "Purchase",
-    "range": "$15,001 - $50,000",
-    "amount": 32500,
-    "transactionDate": "2025-12-16",
-    "disclosureDate": "12/19/2025",
-    "status": "Verified",
-    "initials": "TM",
-    "sourceUrl": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20033670.pdf"
   }
 ]

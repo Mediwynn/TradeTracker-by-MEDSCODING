@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-16T15:59:25.147Z",
-  "coverageStart": "2025-12-16",
-  "coverageEnd": "2026-12-16",
-  "tradeCount": 1624,
-  "newsCount": 51,
+  "generatedAt": "2026-12-17T11:42:23.797Z",
+  "coverageStart": "2025-12-17",
+  "coverageEnd": "2026-12-17",
+  "tradeCount": 1617,
+  "newsCount": 46,
   "tradeSource": "https://raw.githubusercontent.com/TattooedHead/house-stock-watcher-data/main/data/all_transactions.json",
   "newsSource": "https://news.google.com/rss/search?q=congressional+stock+trades+OR+government+official+financial+disclosure&hl=en-US&gl=US&ceid=US:en"
 }
