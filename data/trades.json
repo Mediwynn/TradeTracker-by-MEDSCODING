@@ -288,6 +288,22 @@
     "sourceUrl": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038026.pdf"
   },
   {
+    "official": "Dwight Evans",
+    "party": "Unknown",
+    "state": "PA",
+    "employment": "current",
+    "ticker": "NVDA",
+    "asset": "NVIDIA Corporation - Common Stock",
+    "type": "Sale",
+    "range": "$1,001 - $15,000",
+    "amount": 8000,
+    "transactionDate": "2026-12-11",
+    "disclosureDate": "12/14/2026",
+    "status": "Verified",
+    "initials": "DE",
+    "sourceUrl": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038106.pdf"
+  },
+  {
     "official": "Gilbert Cisneros",
     "party": "Unknown",
     "state": "CA",
