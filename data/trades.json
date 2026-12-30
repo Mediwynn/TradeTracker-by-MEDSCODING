@@ -34528,22 +34528,6 @@
     "sourceUrl": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20033845.pdf"
   },
   {
-    "official": "Steve Cohen",
-    "party": "Unknown",
-    "state": "TN",
-    "employment": "current",
-    "ticker": "FLR",
-    "asset": "Fluor Corporation Common Stock",
-    "type": "Sale",
-    "range": "$15,001",
-    "amount": 15001,
-    "transactionDate": "2025-12-29",
-    "disclosureDate": "01/14/2026",
-    "status": "Verified",
-    "initials": "SC",
-    "sourceUrl": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20033813.pdf"
-  },
-  {
     "official": "Harriet Hageman",
     "party": "Unknown",
     "state": "WY",
